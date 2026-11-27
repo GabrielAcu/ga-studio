@@ -33,6 +33,34 @@
     radial-gradient(ellipse 40% 35% at 50% 50%, rgba(245, 158, 11, 0.05), transparent 70%);
 }
 
+/* Velo direccional estilo portada cinematográfica (deja ver la foto viva) */
+.hero-veil {
+  background:
+    linear-gradient(90deg, rgba(10, 9, 14, 0.94) 0%, rgba(10, 9, 14, 0.84) 38%, rgba(14, 9, 14, 0.48) 66%, rgba(10, 9, 14, 0.14) 100%),
+    linear-gradient(0deg, rgba(9, 9, 13, 0.88) 0%, transparent 38%, rgba(9, 9, 13, 0.22) 100%);
+}
+
+@media (max-width: 768px) {
+  .hero-veil {
+    background:
+      linear-gradient(0deg, rgba(9, 9, 13, 0.97) 0%, rgba(12, 9, 14, 0.82) 52%, rgba(14, 9, 14, 0.25) 100%),
+      linear-gradient(90deg, rgba(9, 9, 13, 0.25), rgba(9, 9, 13, 0.06));
+  }
+}
+
+@keyframes sparklePulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.hero-sparkle {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fde68a;
+  box-shadow: 0 0 18px 5px rgba(251, 191, 36, 0.55);
+  animation: sparklePulse 2.8s ease-in-out infinite;
+}
+
 .glass-card {
   background: rgba(18, 13, 20, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.1);

@@ -48,22 +48,24 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
   const inXmas = isChristmasSeason();
 
   return (
-    <section className="relative overflow-hidden pb-16 pt-12 sm:pb-24 sm:pt-18">
-      {/* Foto completa de fondo cinematográfica visible también en celular */}
+    <section className="relative flex min-h-[calc(100svh-65px)] items-end overflow-hidden pb-14 pt-28 sm:items-center sm:pb-20 sm:pt-16">
+      {/* Foto completa al 100% de nitidez + velo direccional (deja ver la escena arriba en móvil y a la derecha en PC) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <img
           src="/images/hero-bg.jpg"
           alt=""
-          className="h-full w-full object-cover object-center opacity-60 scale-105"
+          className="h-full w-full object-cover object-[68%_center] brightness-110 contrast-105 sm:object-center"
         />
-        <div
-          className={`absolute inset-0 transition-colors duration-700 ${
-            festiveMode
-              ? 'bg-gradient-to-r from-[#09090d]/85 via-[#180a14]/75 to-[#09090d]/65'
-              : 'bg-gradient-to-r from-[#09090d]/85 via-[#09090d]/70 to-[#09090d]/55'
-          }`}
+        <div className="hero-veil absolute inset-0" />
+        {festiveMode && (
+          <div className="absolute inset-0 bg-gradient-to-tr from-rose-950/35 via-transparent to-amber-500/10" />
+        )}
+        {/* Destellos suaves sobre la escena */}
+        <span className="hero-sparkle right-[16%] top-[18%] h-2 w-2 sm:right-[28%] sm:top-[24%]" />
+        <span
+          className="hero-sparkle right-[34%] top-[12%] h-1.5 w-1.5 sm:right-[14%] sm:top-[52%]"
+          style={{ animationDelay: '1.1s' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09090d] via-transparent to-[#09090d]/45" />
       </div>
 
       {/* Adornos colgantes cuando el modo navideño está activo */}

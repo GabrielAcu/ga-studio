@@ -34,9 +34,9 @@ export default function ProjectsPage() {
           <img
             src="/images/crimson-bg.jpg"
             alt=""
-            className="h-full w-full object-cover object-center opacity-35"
+            className="h-full w-full object-cover object-center brightness-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#09090d]/80 via-[#12090e]/80 to-[#09090d]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#09090d]/45 via-[#14090f]/70 to-[#09090d]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
