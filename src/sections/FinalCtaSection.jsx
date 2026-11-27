@@ -150,7 +150,7 @@ export default function FinalCtaSection() {
                 <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
                   <button
                     type="submit"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-red-600/25 transition-all hover:from-red-500 hover:to-rose-500"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f5b942] to-[#ffd36d] px-4 py-2.5 text-sm font-extrabold text-[#132635] shadow-[0_4px_0_#b9831e] transition-all hover:brightness-105"
                   >
                     <Send className="h-4 w-4" />
                     Enviar por WhatsApp

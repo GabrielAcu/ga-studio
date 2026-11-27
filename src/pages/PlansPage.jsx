@@ -18,16 +18,16 @@ export default function PlansPage() {
   }, []);
 
   return (
-    <main className="bg-[#09090d]">
+    <main className="bg-[#0d1b26]">
       {/* Visual Atmospheric Banner */}
-      <section className="relative overflow-hidden border-b border-rose-500/15 py-14 sm:py-20">
+      <section className="relative overflow-hidden border-b border-[#ffe0a4]/15 py-14 sm:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <img
-            src="/images/crimson-bg.jpg"
+            src="/images/hero-bg.jpg"
             alt=""
-            className="h-full w-full object-cover object-center brightness-110"
+            className="h-full w-full object-cover object-center brightness-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#09090d]/45 via-[#14090f]/70 to-[#09090d]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0d1b26]/70 via-[#0d1b26]/82 to-[#0d1b26]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

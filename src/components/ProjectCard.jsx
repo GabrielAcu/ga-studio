@@ -15,7 +15,7 @@ export default function ProjectCard({ project, onSelect }) {
         : 'border-violet-400/40 bg-[#0a0a0f]/80 text-violet-200';
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#13131a] transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/45 hover:shadow-2xl hover:shadow-violet-950/35">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#ffe0a4]/18 bg-[#132635]/90 transition-all duration-300 hover:-translate-y-1 hover:border-[#ffd36d]/55 hover:shadow-2xl hover:shadow-black/40">
       {/* Real Screenshot Preview */}
       <button
         type="button"

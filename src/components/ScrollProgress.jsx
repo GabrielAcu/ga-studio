@@ -12,7 +12,7 @@ export default function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed left-0 right-0 top-0 z-[70] h-[3px] origin-left bg-gradient-to-r from-red-600 via-rose-500 to-amber-400"
+      className="fixed left-0 right-0 top-0 z-[70] h-[3px] origin-left bg-gradient-to-r from-[#f5b942] via-[#ffd36d] to-[#fff0cf]"
     />
   );
 }

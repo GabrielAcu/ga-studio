@@ -42,7 +42,7 @@ export default function TypewriterText({
       {text}
       <span
         aria-hidden="true"
-        className="ml-0.5 inline-block h-[0.9em] w-[3px] translate-y-[0.08em] animate-pulse rounded-full bg-rose-500"
+        className="ml-0.5 inline-block h-[0.9em] w-[3px] translate-y-[0.08em] animate-pulse rounded-full bg-[#ffd36d]"
       />
     </span>
   );

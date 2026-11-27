@@ -1,29 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#09090d" />
-      <stop offset="55%" stop-color="#170b12" />
-      <stop offset="100%" stop-color="#09090d" />
+      <stop offset="0%" stop-color="#0d1b26" />
+      <stop offset="55%" stop-color="#162e40" />
+      <stop offset="100%" stop-color="#0a1620" />
     </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ef4444" />
-      <stop offset="55%" stop-color="#f43f5e" />
-      <stop offset="100%" stop-color="#fbbf24" />
-    </linearGradient>
-    <linearGradient id="cta" x1="0" y1="0" x2="340" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#dc2626" />
-      <stop offset="100%" stop-color="#e11d48" />
+    <linearGradient id="gold" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5b942" />
+      <stop offset="50%" stop-color="#ffd36d" />
+      <stop offset="100%" stop-color="#fff0cf" />
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)" />
-  <circle cx="1040" cy="140" r="260" fill="#e11d48" fill-opacity="0.18" />
-  <circle cx="160" cy="540" r="220" fill="#f59e0b" fill-opacity="0.12" />
-  <rect x="80" y="92" width="84" height="84" rx="20" fill="#140c12" stroke="url(#accent)" stroke-width="3" />
-  <text x="122" y="146" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="34" fill="url(#accent)">GA</text>
-  <text x="190" y="144" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="34" fill="#ffffff">GA Studio</text>
-  <text x="80" y="268" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="52" fill="#ffffff">Páginas web para negocios</text>
-  <text x="80" y="336" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="52" fill="url(#accent)">que necesitan vender.</text>
-  <text x="80" y="416" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="25" fill="#cbd5e1">Sitios interactivos · Catálogos con pedidos por WhatsApp · Apps · Educativos</text>
-  <rect x="80" y="484" width="340" height="60" rx="14" fill="url(#cta)" />
-  <text x="250" y="522" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="22" fill="#ffffff">Consultar por WhatsApp</text>
+  <circle cx="1040" cy="140" r="260" fill="#f5b942" fill-opacity="0.14" />
+  <circle cx="160" cy="540" r="240" fill="#2c6e91" fill-opacity="0.22" />
+  <rect x="80" y="92" width="84" height="84" rx="20" fill="#132635" stroke="url(#gold)" stroke-width="3" />
+  <text x="122" y="146" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="34" fill="url(#gold)">GA</text>
+  <text x="190" y="144" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="34" fill="#fffaf0">GA Studio</text>
+  <text x="80" y="268" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="52" fill="#fffaf0">Páginas web para negocios</text>
+  <text x="80" y="336" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="52" fill="url(#gold)">que necesitan vender.</text>
+  <text x="80" y="416" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="25" fill="#d9e4ec">Sitios interactivos · Catálogos con pedidos por WhatsApp · Apps · Educativos</text>
+  <rect x="80" y="484" width="340" height="60" rx="14" fill="url(#gold)" />
+  <text x="250" y="522" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="22" fill="#132635">Consultar por WhatsApp</text>
 </svg>

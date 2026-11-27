@@ -108,12 +108,12 @@ export default function LiveDemoPhone() {
   }.`;
 
   return (
-    <section className="border-t border-rose-500/15 bg-crimson-mesh py-16">
+    <section className="border-t border-[#ffe0a4]/15 bg-crimson-mesh py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           {/* Left selector */}
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-rose-500/35 bg-rose-500/12 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-rose-300">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#ffd36d]/35 bg-[#ffd36d]/12 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
               <Sparkles className="h-3.5 w-3.5" />
               Probá en vivo
             </span>

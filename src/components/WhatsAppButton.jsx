@@ -4,13 +4,13 @@ import { trackWhatsAppClick } from '../utils/analytics';
 
 const variants = {
   primary:
-    'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-semibold shadow-lg shadow-red-600/30',
+    'bg-gradient-to-r from-[#f5b942] to-[#ffd36d] hover:brightness-105 text-[#132635] font-extrabold shadow-[0_4px_0_#b9831e,0_10px_24px_rgba(245,185,66,0.25)] hover:translate-y-[1px]',
   gradient:
-    'bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:brightness-110 text-white font-semibold shadow-lg shadow-rose-600/25',
+    'bg-gradient-to-r from-[#f5b942] to-[#ffe18a] hover:brightness-105 text-[#132635] font-extrabold shadow-lg shadow-amber-500/25',
   outline:
-    'border border-white/18 bg-white/6 hover:border-rose-500/50 hover:bg-rose-500/10 text-white font-medium backdrop-blur-md',
+    'border border-[#ffe0a4]/35 bg-[#132635]/75 hover:border-[#ffd36d]/70 hover:bg-[#1b364b] text-[#fffaf0] font-semibold backdrop-blur-md',
   edu:
-    'bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-semibold shadow-lg shadow-amber-500/25',
+    'bg-gradient-to-r from-[#ffd36d] to-[#f5b942] hover:brightness-105 text-[#132635] font-extrabold shadow-[0_4px_0_#b9831e]',
 };
 
 export default function WhatsAppButton({
@@ -35,7 +35,7 @@ export default function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick(source, detail)}
-      className={`inline-flex items-center justify-center rounded-xl transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/70 ${variants[variant]} ${sizeClasses} ${className}`}
+      className={`inline-flex items-center justify-center rounded-xl transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd36d] ${variants[variant]} ${sizeClasses} ${className}`}
     >
       {showIcon && <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />}
       <span>{children}</span>

@@ -65,9 +65,9 @@ export default function PlanRecommender() {
     : '';
 
   return (
-    <div className="rounded-3xl border border-rose-500/35 bg-gradient-to-br from-rose-950/35 via-[#141016] to-[#120d14] p-6 sm:p-8">
+    <div className="rounded-3xl border border-[#ffd36d]/35 bg-gradient-to-br from-[#193245] via-[#132635] to-[#0f202d] p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-rose-400/35 bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-200">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#ffd36d]/40 bg-[#ffd36d]/15 px-3 py-1 text-xs font-bold text-[#ffd36d]">
           <Sparkles className="h-3.5 w-3.5" />
           Recomendador interactivo
         </span>

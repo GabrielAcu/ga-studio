@@ -101,8 +101,8 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
             className="lg:col-span-7"
           >
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0e0e16]/80 px-3.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md">
-                <MapPin className="h-3.5 w-3.5 text-rose-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ffe0a4]/30 bg-[#0d1b26]/85 px-3.5 py-1.5 text-xs font-medium text-[#fff0cf] backdrop-blur-md">
+                <MapPin className="h-3.5 w-3.5 text-[#ffd36d]" />
                 {siteConfig.location}
               </span>
 
@@ -119,9 +119,9 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
             </div>
 
             {/* Titular vendedor directo + altura fija sin recortes en móvil */}
-            <h1 className="mt-6 text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+            <h1 className="mt-6 text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-[#fffaf0] sm:text-5xl lg:text-[3.25rem]">
               <span className="block">Páginas web para negocios que necesitan</span>
-              <span className="mt-1 block h-[1.3em] whitespace-nowrap bg-gradient-to-r from-red-500 via-rose-400 to-amber-300 bg-clip-text text-transparent">
+              <span className="mt-1 block h-[1.3em] whitespace-nowrap bg-gradient-to-r from-[#ffd36d] via-[#ffe89c] to-[#f5b942] bg-clip-text text-transparent">
                 <TypewriterText phrases={heroPhrases} />
               </span>
             </h1>
@@ -173,13 +173,13 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
             className="lg:col-span-5"
           >
             <div className="glass-card rounded-2xl p-6 shadow-2xl shadow-black/60">
-              <p className="text-xs font-semibold uppercase tracking-wider text-violet-300">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
                 Empezá en 10 segundos
               </p>
-              <h2 className="mt-1 text-xl font-bold text-white">
+              <h2 className="mt-1 text-xl font-bold text-[#fffaf0]">
                 ¿Qué necesitás crear hoy?
               </h2>
-              <p className="mt-1 text-sm text-slate-300">
+              <p className="mt-1 text-sm text-[#c7d7e2]">
                 Elegí una opción y abrimos WhatsApp con tu consulta ya lista.
               </p>
 
@@ -193,14 +193,14 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
                       onClick={() => setSelectedNeed(item)}
                       className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left text-sm font-medium transition-all active:scale-[0.99] ${
                         active
-                          ? 'border-rose-500/80 bg-rose-600/20 text-white shadow-sm'
-                          : 'border-white/10 bg-[#0b0b12]/70 text-slate-200 hover:border-rose-500/35 hover:bg-white/10'
+                          ? 'border-[#ffd36d] bg-[#ffd36d]/18 text-[#fffaf0] shadow-sm'
+                          : 'border-[#ffe0a4]/15 bg-[#0d1b26]/70 text-[#d9e4ec] hover:border-[#ffd36d]/45 hover:bg-[#162d3f]'
                       }`}
                     >
                       <span>{item.label}</span>
                       <span
                         className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                          active ? 'bg-rose-500 shadow-[0_0_8px_#f43f5e]' : 'bg-white/20'
+                          active ? 'bg-[#ffd36d] shadow-[0_0_8px_#ffd36d]' : 'bg-white/20'
                         }`}
                       />
                     </button>
