@@ -92,29 +92,42 @@ export default function HomePage({ onTriggerSurprise, festiveMode }) {
             </Link>
           </Reveal>
 
-          <StaggerGrid className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerGrid className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {plans.map((plan) => (
               <StaggerItem key={plan.id}>
                 <Link
                   to="/planes"
-                  className={`group flex h-full flex-col justify-between rounded-2xl border p-5 transition-all hover:-translate-y-1 ${
+                  className={`group flex h-full flex-col overflow-hidden rounded-2xl border transition-all hover:-translate-y-1 ${
                     plan.highlighted
                       ? 'border-rose-500/60 bg-gradient-to-b from-rose-950/35 to-[#141016] hover:border-rose-400'
                       : 'border-white/10 bg-[#141016]/85 hover:border-rose-500/40'
                   }`}
                 >
-                  <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-rose-300">
-                      {plan.badge}
+                  {plan.image && (
+                    <div className="relative h-32 w-full overflow-hidden bg-[#0b090e]">
+                      <img
+                        src={plan.image}
+                        alt={`Plan ${plan.name}`}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141016] via-[#141016]/25 to-transparent" />
+                      <span className="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-[#0b090e]/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-200 backdrop-blur-md">
+                        {plan.badge}
+                      </span>
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col justify-between p-5 pt-3.5">
+                    <div>
+                      <h3 className="text-lg font-extrabold text-white">Plan {plan.name}</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                        {plan.shortNeed}
+                      </p>
+                    </div>
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-rose-400 transition-transform group-hover:translate-x-1">
+                      Ver detalles <ArrowRight className="h-3.5 w-3.5" />
                     </span>
-                    <h3 className="mt-1 text-lg font-extrabold text-white">Plan {plan.name}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                      {plan.shortNeed}
-                    </p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-rose-400 transition-transform group-hover:translate-x-1">
-                    Ver detalles <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
                 </Link>
               </StaggerItem>
             ))}

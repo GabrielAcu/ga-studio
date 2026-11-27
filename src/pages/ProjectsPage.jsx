@@ -62,11 +62,10 @@ export default function ProjectsPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`rounded-full px-4 py-2 text-sm font-semibold transition-all ${
-                      active
-                        ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-lg shadow-red-600/30'
-                        : 'border border-white/12 bg-[#141016]/80 text-slate-200 backdrop-blur-md hover:border-rose-500/40 hover:text-white'
-                    }`}
+                    className={`rounded-full px-4 py-2 text-sm font-semibold transition-all ${active
+                      ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-lg shadow-red-600/30'
+                      : 'border border-white/12 bg-[#141016]/80 text-slate-200 backdrop-blur-md hover:border-rose-500/40 hover:text-white'
+                      }`}
                   >
                     {cat.label}
                   </button>
