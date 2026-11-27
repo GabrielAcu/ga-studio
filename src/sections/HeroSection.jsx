@@ -49,21 +49,21 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
 
   return (
     <section className="relative overflow-hidden pb-16 pt-12 sm:pb-24 sm:pt-18">
-      {/* Foto completa de fondo cinematográfica con overlay oscuro para contraste perfecto */}
+      {/* Foto completa de fondo cinematográfica visible también en celular */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <img
           src="/images/hero-bg.jpg"
           alt=""
-          className="h-full w-full object-cover object-center opacity-45 scale-105"
+          className="h-full w-full object-cover object-center opacity-60 scale-105"
         />
         <div
           className={`absolute inset-0 transition-colors duration-700 ${
             festiveMode
-              ? 'bg-gradient-to-r from-[#0a0a0f]/95 via-[#140d18]/85 to-[#0a0a0f]/80'
-              : 'bg-gradient-to-r from-[#0a0a0f]/95 via-[#0a0a0f]/82 to-[#0a0a0f]/70'
+              ? 'bg-gradient-to-r from-[#09090d]/85 via-[#180a14]/75 to-[#09090d]/65'
+              : 'bg-gradient-to-r from-[#09090d]/85 via-[#09090d]/70 to-[#09090d]/55'
           }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-[#0a0a0f]/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#09090d] via-transparent to-[#09090d]/45" />
       </div>
 
       {/* Adornos colgantes cuando el modo navideño está activo */}
@@ -99,26 +99,16 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
             className="lg:col-span-7"
           >
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#0e0e16]/85 py-1.5 pl-1.5 pr-4 backdrop-blur-md">
-                <img
-                  src={siteConfig.avatarUrl}
-                  alt={`Foto de ${siteConfig.brandName}`}
-                  className="h-8 w-8 rounded-full border border-violet-400/50 object-cover"
-                />
-                <div className="text-left leading-tight">
-                  <p className="text-xs font-bold text-white">{siteConfig.brandName}</p>
-                  <p className="inline-flex items-center gap-1 text-[11px] text-slate-300">
-                    <MapPin className="h-3 w-3 text-emerald-400" />
-                    {siteConfig.location}
-                  </p>
-                </div>
-              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0e0e16]/80 px-3.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md">
+                <MapPin className="h-3.5 w-3.5 text-rose-400" />
+                {siteConfig.location}
+              </span>
 
               {onTriggerSurprise && (
                 <button
                   type="button"
                   onClick={onTriggerSurprise}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-3.5 py-2 text-xs font-semibold text-amber-200 backdrop-blur-md transition-all hover:scale-105 hover:bg-amber-400/20"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-3.5 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur-md transition-all hover:scale-105 hover:bg-amber-400/20"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-amber-300" />
                   <span>{inXmas ? 'Ver ambientación navideña' : 'Ver demo de campaña especial'}</span>
@@ -161,17 +151,15 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
               </Link>
             </div>
 
-            <div className="mt-6 inline-flex items-center gap-2 text-xs text-amber-200/90 sm:text-sm">
+            <div className="mt-6 flex flex-wrap items-center gap-1.5 text-xs text-amber-200/90 sm:text-sm">
               <GraduationCap className="h-4 w-4 shrink-0 text-amber-400" />
-              <span>
-                ¿Sos docente?{' '}
-                <Link
-                  to="/educativo"
-                  className="font-semibold text-amber-300 underline decoration-amber-400/50 underline-offset-4 hover:text-amber-200"
-                >
-                  Conocé el apartado educativo interactivo →
-                </Link>
-              </span>
+              <span>¿Sos docente?</span>
+              <Link
+                to="/educativo"
+                className="font-semibold text-amber-300 underline decoration-amber-400/50 underline-offset-4 hover:text-amber-200"
+              >
+                Apartado educativo interactivo →
+              </Link>
             </div>
           </motion.div>
 
