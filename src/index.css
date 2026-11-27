@@ -20,7 +20,10 @@
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
   }
 }
@@ -56,8 +59,17 @@
 }
 
 @keyframes sparklePulse {
-  0%, 100% { opacity: 0.35; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.25); }
+
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
 }
 
 .hero-sparkle {
@@ -76,26 +88,66 @@
 
 /* ── Animaciones navideñas SVG (luces, adornos, regalos) ── */
 @keyframes xmasTwinkle {
-  0%, 100% { opacity: 1; filter: brightness(1.15); }
-  50% { opacity: 0.42; filter: brightness(0.75); }
+
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1.15);
+  }
+
+  50% {
+    opacity: 0.42;
+    filter: brightness(0.75);
+  }
 }
 
 @keyframes xmasSwing {
-  0%, 100% { transform: rotate(-3.5deg); }
-  50% { transform: rotate(3.5deg); }
+
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+
+  50% {
+    transform: rotate(3.5deg);
+  }
 }
 
 @keyframes xmasHangSway {
-  0%, 100% { transform: rotate(calc(var(--amp, 3deg) * -1)); }
-  50% { transform: rotate(var(--amp, 3deg)); }
+
+  0%,
+  100% {
+    transform: rotate(calc(var(--amp, 3deg) * -1));
+  }
+
+  50% {
+    transform: rotate(var(--amp, 3deg));
+  }
 }
 
 @keyframes xmasGiftWobble {
-  0%, 80%, 100% { transform: rotate(0deg) translateY(0); }
-  84% { transform: rotate(-4deg) translateY(-3px); }
-  88% { transform: rotate(4deg) translateY(-3px); }
-  92% { transform: rotate(-2.5deg) translateY(-1px); }
-  96% { transform: rotate(2deg) translateY(0); }
+
+  0%,
+  80%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  84% {
+    transform: rotate(-4deg) translateY(-3px);
+  }
+
+  88% {
+    transform: rotate(4deg) translateY(-3px);
+  }
+
+  92% {
+    transform: rotate(-2.5deg) translateY(-1px);
+  }
+
+  96% {
+    transform: rotate(2deg) translateY(0);
+  }
 }
 
 .xl {

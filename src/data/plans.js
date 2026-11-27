@@ -1,11 +1,12 @@
 /**
- * Configuración centralizada de planes y precios.
- * Para activar precios públicos, editá `priceLabel` (ej: "Desde $120.000" o "Desde USD 150")
- * y `priceNote` (ej: "Pago único · 50% al iniciar").
+ * Configuración centralizada de planes y precios de referencia en Argentina (ARS).
+ * Editá cualquier valor acá y se actualiza en toda la web automáticamente.
  */
 export const plansConfig = {
-  showPrices: false, // Cambiá a true cuando quieras mostrar los valores numéricos
-  currencyNote: 'Todos los presupuestos se confirman sin compromiso según el alcance real de tu proyecto.',
+  showPrices: true,
+  currencyNote:
+    'Valores de referencia en pesos argentinos (ARS). Pago en 2 etapas: 50% al aprobar el diseño y 50% cuando tu web queda online.',
+  guarantee: 'Propuesta inicial sin cargo · Si no te convence el diseño previo, no avanzamos.',
 };
 
 export const plans = [
@@ -17,9 +18,11 @@ export const plans = [
     accent: 'emerald',
     highlighted: false,
     shortNeed: 'Quiero estar en Internet con imagen profesional',
-    subtitle: 'Ideal para profesionales independientes, oficios y emprendimientos que dan su primer paso online.',
-    priceLabel: 'Desde $ —', // Editable cuando actives showPrices: true
-    priceNote: 'Consultar valor actualizado',
+    subtitle:
+      'Ideal para profesionales independientes, oficios y emprendimientos que dan su primer paso online.',
+    priceLabel: 'Desde $150.000',
+    priceNote: 'Entrega estimada: 5 a 7 días · Pago único',
+    deliveryTime: '5 a 7 días',
     features: [
       'Página única (one-page) moderna y clara',
       'Diseño 100% adaptable a celulares',
@@ -38,9 +41,11 @@ export const plans = [
     accent: 'violet',
     highlighted: true,
     shortNeed: 'Quiero un sitio completo para mostrar mejor mi negocio',
-    subtitle: 'Para negocios y servicios consolidados que quieren destacarse y explicar bien todo lo que hacen.',
-    priceLabel: 'Desde $ —',
-    priceNote: 'Consultar valor actualizado',
+    subtitle:
+      'Para negocios y servicios consolidados que quieren destacarse y explicar bien todo lo que hacen.',
+    priceLabel: 'Desde $280.000',
+    priceNote: 'Entrega estimada: 7 a 12 días · Pago único',
+    deliveryTime: '7 a 12 días',
     features: [
       'Todo lo incluido en el Plan Presencia',
       'Sitio completo multi-sección o multi-página',
@@ -59,9 +64,11 @@ export const plans = [
     accent: 'blue',
     highlighted: false,
     shortNeed: 'Quiero mostrar productos y recibir pedidos por WhatsApp',
-    subtitle: 'Para tiendas, comercios, casas de comidas y distribuidoras que quieren vender desde su web.',
-    priceLabel: 'Desde $ —',
-    priceNote: 'Consultar valor actualizado',
+    subtitle:
+      'Para tiendas, comercios, casas de comidas y distribuidoras que quieren vender desde su web.',
+    priceLabel: 'Desde $420.000',
+    priceNote: 'Entrega estimada: 10 a 15 días · Pago único',
+    deliveryTime: '10 a 15 días',
     features: [
       'Catálogo organizado por categorías',
       'Buscador y filtros rápidos para clientes',
@@ -81,9 +88,11 @@ export const plans = [
     accent: 'amber',
     highlighted: false,
     shortNeed: 'Necesito una app, sistema de gestión o proyecto educativo',
-    subtitle: 'Si los otros planes no alcanzan para tu idea, diseñamos y programamos una solución específica.',
+    subtitle:
+      'Si los otros planes no alcanzan para tu idea, diseñamos y programamos una solución específica.',
     priceLabel: 'A cotizar',
-    priceNote: 'Presupuesto según alcance',
+    priceNote: 'Presupuesto claro sin cargo en 24 hs',
+    deliveryTime: 'Según alcance',
     features: [
       'Aplicaciones web y sistemas personalizados',
       'Paneles administrativos y gestión de usuarios',

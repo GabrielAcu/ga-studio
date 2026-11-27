@@ -135,7 +135,7 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
             initial={{ opacity: 0, y: 36, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            className="fixed bottom-20 left-4 right-4 z-[65] mx-auto max-w-lg rounded-2xl border border-amber-400/45 bg-gradient-to-br from-[#1f1018] via-[#131420] to-[#0d1c19] p-5 shadow-2xl shadow-black/75 backdrop-blur-xl sm:bottom-6 sm:left-6 sm:right-auto"
+            className="fixed left-4 right-4 top-20 z-[65] mx-auto max-w-lg rounded-2xl border border-[#ffd36d]/50 bg-gradient-to-br from-[#162d3f] via-[#132635] to-[#0d1b26] p-5 shadow-2xl shadow-black/75 backdrop-blur-xl sm:bottom-6 sm:left-6 sm:right-auto sm:top-auto"
           >
             <div className="flex items-start justify-between gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-200">

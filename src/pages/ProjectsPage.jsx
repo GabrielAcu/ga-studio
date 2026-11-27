@@ -60,11 +60,10 @@ export default function ProjectsPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`rounded-full px-4 py-2 text-sm font-bold transition-all ${
-                      active
-                        ? 'bg-gradient-to-r from-[#f5b942] to-[#ffd36d] text-[#132635] shadow-lg shadow-amber-500/20'
-                        : 'border border-[#ffe0a4]/20 bg-[#132635]/80 text-[#d9e4ec] backdrop-blur-md hover:border-[#ffd36d]/50 hover:text-[#fffaf0]'
-                    }`}
+                    className={`rounded-full px-4 py-2 text-sm font-bold transition-all ${active
+                      ? 'bg-gradient-to-r from-[#f5b942] to-[#ffd36d] text-[#132635] shadow-lg shadow-amber-500/20'
+                      : 'border border-[#ffe0a4]/20 bg-[#132635]/80 text-[#d9e4ec] backdrop-blur-md hover:border-[#ffd36d]/50 hover:text-[#fffaf0]'
+                      }`}
                   >
                     {cat.label}
                   </button>

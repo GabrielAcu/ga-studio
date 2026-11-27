@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -6,11 +6,21 @@ import WhatsAppFloat from './components/WhatsAppFloat';
 import ScrollProgress from './components/ScrollProgress';
 import XmasDecorations from './components/XmasDecorations';
 import HomePage from './pages/HomePage';
-import ProjectsPage from './pages/ProjectsPage';
-import PlansPage from './pages/PlansPage';
-import EducationalPage from './pages/EducationalPage';
-import ContactPage from './pages/ContactPage';
 import { siteConfig } from './config/site';
+
+// Code-splitting por ruta para carga inicial rápida en celular
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const PlansPage = lazy(() => import('./pages/PlansPage'));
+const EducationalPage = lazy(() => import('./pages/EducationalPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+
+function PageFallback() {
+  return (
+    <div className="flex min-h-[60vh] items-center justify-center bg-[#0d1b26]">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#ffd36d]/30 border-t-[#ffd36d]" />
+    </div>
+  );
+}
 
 function AppShell() {
   const location = useLocation();
@@ -38,22 +48,24 @@ function AppShell() {
       <ScrollProgress />
       <Navbar />
       <div className="flex-1">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <HomePage
-                onTriggerSurprise={handleTriggerSurprise}
-                festiveMode={festiveMode}
-              />
-            }
-          />
-          <Route path="/proyectos" element={<ProjectsPage />} />
-          <Route path="/planes" element={<PlansPage />} />
-          <Route path="/educativo" element={<EducationalPage />} />
-          <Route path="/contacto" element={<ContactPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <HomePage
+                  onTriggerSurprise={handleTriggerSurprise}
+                  festiveMode={festiveMode}
+                />
+              }
+            />
+            <Route path="/proyectos" element={<ProjectsPage />} />
+            <Route path="/planes" element={<PlansPage />} />
+            <Route path="/educativo" element={<EducationalPage />} />
+            <Route path="/contacto" element={<ContactPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </div>
       <Footer />
       <WhatsAppFloat

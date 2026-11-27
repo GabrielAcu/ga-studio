@@ -36,9 +36,9 @@ export default function FinalCtaSection() {
   );
 
   return (
-    <section id="contacto" className="scroll-mt-20 border-t border-white/6 bg-[#0d0d14] py-20">
+    <section id="contacto" className="scroll-mt-20 border-t border-[#ffe0a4]/12 bg-[#0f202d] py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-3xl border border-violet-500/25 bg-gradient-to-br from-violet-950/35 via-[#13131a] to-[#0e1420] p-6 sm:p-10 lg:p-12">
+        <div className="overflow-hidden rounded-3xl border border-[#ffd36d]/30 bg-gradient-to-br from-[#193245] via-[#132635] to-[#0d1b26] p-6 sm:p-10 lg:p-12">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* Left CTA */}
             <div className="lg:col-span-6">

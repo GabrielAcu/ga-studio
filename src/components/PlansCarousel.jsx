@@ -109,7 +109,8 @@ export default function PlansCarousel({ plans }) {
             <div className="flex flex-1 flex-col justify-between p-5 pt-4">
               <div>
                 <h3 className="text-xl font-extrabold text-[#fffaf0]">Plan {plan.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#d1dfe9]">{plan.shortNeed}</p>
+                <p className="mt-1 text-base font-extrabold text-[#ffd36d]">{plan.priceLabel}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#d1dfe9]">{plan.shortNeed}</p>
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#ffd36d] transition-transform group-hover:translate-x-1">
                 Ver qué incluye <ArrowRight className="h-4 w-4" />

@@ -47,10 +47,9 @@ export default function Navbar() {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'border border-[#ffd36d]/40 bg-[#ffd36d]/15 text-[#fffaf0]'
-                    : 'text-[#d1dfe9] hover:bg-white/5 hover:text-[#fffaf0]'
+                `rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${isActive
+                  ? 'border border-[#ffd36d]/40 bg-[#ffd36d]/15 text-[#fffaf0]'
+                  : 'text-[#d1dfe9] hover:bg-white/5 hover:text-[#fffaf0]'
                 }`
               }
             >
@@ -61,10 +60,9 @@ export default function Navbar() {
           <NavLink
             to="/educativo"
             className={({ isActive }) =>
-              `ml-1 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
-                isActive
-                  ? 'border border-[#ffd36d]/50 bg-[#ffd36d]/20 text-[#ffd36d]'
-                  : 'text-[#ffd36d] hover:bg-[#ffd36d]/10'
+              `ml-1 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${isActive
+                ? 'border border-[#ffd36d]/50 bg-[#ffd36d]/20 text-[#ffd36d]'
+                : 'text-[#ffd36d] hover:bg-[#ffd36d]/10'
               }`
             }
           >
@@ -110,10 +108,9 @@ export default function Navbar() {
                 end={item.end}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  `rounded-lg px-3.5 py-2.5 text-base font-medium ${
-                    isActive
-                      ? 'bg-[#ffd36d]/15 text-[#ffd36d]'
-                      : 'text-[#d9e4ec] hover:bg-white/5'
+                  `rounded-lg px-3.5 py-2.5 text-base font-medium ${isActive
+                    ? 'bg-[#ffd36d]/15 text-[#ffd36d]'
+                    : 'text-[#d9e4ec] hover:bg-white/5'
                   }`
                 }
               >
@@ -124,10 +121,9 @@ export default function Navbar() {
               to="/educativo"
               onClick={() => setMenuOpen(false)}
               className={({ isActive }) =>
-                `inline-flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-base font-semibold ${
-                  isActive
-                    ? 'bg-[#ffd36d]/25 text-[#ffd36d]'
-                    : 'bg-[#ffd36d]/10 text-[#ffd36d]'
+                `inline-flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-base font-semibold ${isActive
+                  ? 'bg-[#ffd36d]/25 text-[#ffd36d]'
+                  : 'bg-[#ffd36d]/10 text-[#ffd36d]'
                 }`
               }
             >

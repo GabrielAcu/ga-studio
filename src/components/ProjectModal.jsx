@@ -36,20 +36,20 @@ export default function ProjectModal({ project, onClose }) {
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/15 bg-[#12121a] shadow-2xl"
+            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#ffe0a4]/25 bg-[#132635] shadow-2xl"
           >
             {/* Header */}
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-white/10 bg-[#12121a]/95 px-5 py-4 backdrop-blur-md sm:px-6">
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#ffe0a4]/15 bg-[#132635]/95 px-5 py-4 backdrop-blur-md sm:px-6">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-violet-500/15 px-2.5 py-0.5 text-xs font-semibold text-violet-300">
+                  <span className="rounded-full bg-[#ffd36d]/18 px-2.5 py-0.5 text-xs font-bold text-[#ffd36d]">
                     {project.categoryLabel}
                   </span>
-                  <span className="rounded-full bg-white/5 px-2.5 py-0.5 text-xs text-slate-300">
+                  <span className="rounded-full bg-white/8 px-2.5 py-0.5 text-xs text-[#d1dfe9]">
                     {project.badge} · {project.planMatch}
                   </span>
                 </div>
-                <h3 className="mt-1 text-xl font-extrabold text-white sm:text-2xl">
+                <h3 className="mt-1 text-xl font-extrabold text-[#fffaf0] sm:text-2xl">
                   {project.name}
                 </h3>
               </div>

@@ -3,7 +3,7 @@ import SectionHeading from '../components/SectionHeading';
 
 export default function ProcessSection() {
   return (
-    <section id="proceso" className="scroll-mt-20 border-t border-white/6 bg-[#0d0d14] py-20">
+    <section id="proceso" className="scroll-mt-20 border-t border-[#ffe0a4]/12 bg-[#0f202d] py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Cómo trabajamos"
@@ -15,13 +15,13 @@ export default function ProcessSection() {
           {workSteps.map((step) => (
             <div
               key={step.number}
-              className="rounded-2xl border border-white/8 bg-[#13131a] p-6 transition-colors hover:border-violet-500/35"
+              className="rounded-2xl border border-[#ffe0a4]/16 bg-[#132635]/90 p-6 transition-colors hover:border-[#ffd36d]/45"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-violet-500/15 text-sm font-extrabold text-violet-300">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#ffd36d]/15 text-sm font-extrabold text-[#ffd36d]">
                 {step.number}
               </span>
-              <h3 className="mt-4 text-lg font-bold text-white">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{step.description}</p>
+              <h3 className="mt-4 text-lg font-bold text-[#fffaf0]">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#d1dfe9]">{step.description}</p>
             </div>
           ))}
         </div>
