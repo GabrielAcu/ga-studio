@@ -15,9 +15,9 @@
     <meta name="author" content="GA Studio" />
     <meta name="theme-color" content="#0d1b26" />
 
-    <!-- Open Graph / WhatsApp / Facebook / Instagram (URL absoluta obligatoria para WhatsApp) -->
+    <!-- Open Graph / WhatsApp / Facebook / Instagram (URL configurable via VITE_SITE_URL) -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ga-studio-seven.vercel.app/" />
+    <meta property="og:url" content="%SITE_URL%/" />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content="GA Studio — Desarrollo Web" />
     <meta property="og:title" content="GA Studio | Páginas Web para Negocios que Necesitan Vender" />
@@ -25,8 +25,8 @@
       property="og:description"
       content="Creamos páginas web vivas, catálogos con pedidos por WhatsApp, apps y proyectos educativos interactivos."
     />
-    <meta property="og:image" content="https://ga-studio-seven.vercel.app/og-image.png" />
-    <meta property="og:image:secure_url" content="https://ga-studio-seven.vercel.app/og-image.png" />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:secure_url" content="%SITE_URL%/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -38,7 +38,7 @@
       name="twitter:description"
       content="Páginas web para negocios, catálogos con pedidos por WhatsApp, apps y proyectos educativos interactivos."
     />
-    <meta name="twitter:image" content="https://ga-studio-seven.vercel.app/og-image.png" />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

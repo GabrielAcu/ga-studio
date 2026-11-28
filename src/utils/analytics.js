@@ -1,10 +1,18 @@
+import { track } from '@vercel/analytics';
+
 /**
- * Helper centralizado para tracking de conversiones.
- * Compatible con Google Analytics 4 (window.gtag) y Plausible (window.plausible).
- * Cuando no hay script de analytics cargado, registra en consola en modo desarrollo.
+ * Tracking centralizado de conversiones:
+ * - Vercel Analytics (activo en producción)
+ * - Compatible también con Google Analytics 4 (window.gtag) y Plausible
  */
 export function trackEvent(eventName, params = {}) {
   if (typeof window === 'undefined') return;
+
+  try {
+    track(eventName, params);
+  } catch {
+    // No bloquear la navegación si el tracker falla o está bloqueado
+  }
 
   if (typeof window.gtag === 'function') {
     window.gtag('event', eventName, params);
@@ -22,7 +30,7 @@ export function trackEvent(eventName, params = {}) {
 export function trackWhatsAppClick(source, detail = '') {
   trackEvent('whatsapp_click', {
     source,
-    detail,
+    detail: detail || 'direct',
   });
 }
 
