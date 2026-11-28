@@ -4,11 +4,11 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import ScrollProgress from './components/ScrollProgress';
-import XmasDecorations from './components/XmasDecorations';
 import HomePage from './pages/HomePage';
 import { siteConfig } from './config/site';
 
-// Code-splitting por ruta para carga inicial rápida en celular
+// Code-splitting por ruta y carga diferida de animaciones navideñas
+const XmasDecorations = lazy(() => import('./components/XmasDecorations'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const PlansPage = lazy(() => import('./pages/PlansPage'));
 const EducationalPage = lazy(() => import('./pages/EducationalPage'));
@@ -75,11 +75,13 @@ function AppShell() {
             : siteConfig.whatsappMessages.float
         }
       />
-      <XmasDecorations
-        festiveMode={festiveMode}
-        setFestiveMode={setFestiveMode}
-        triggerSignal={triggerSignal}
-      />
+      <Suspense fallback={null}>
+        <XmasDecorations
+          festiveMode={festiveMode}
+          setFestiveMode={setFestiveMode}
+          triggerSignal={triggerSignal}
+        />
+      </Suspense>
     </div>
   );
 }
