@@ -1,15 +1,14 @@
 import { motion } from 'framer-motion';
 
+// Alineado 100% con los proyectos reales y demos interactivas presentes en el sitio
 const rubros = [
-  'Peluquerías y Barberías',
-  'Constructoras y Oficios',
-  'Tiendas y Catálogos',
-  'Gastronomía y Delivery',
-  'Profesionales Independientes',
-  'Docentes y Escuelas',
-  'Servicios a Domicilio',
+  'Construcciones y Oficios',
+  'Catálogos por WhatsApp',
+  'Equipamiento Audiovisual',
+  'Docentes y Aulas Interactivas',
+  'Servicios y Turnos Online',
+  'Tiendas y Comercios',
   'Emprendimientos Locales',
-  'Distribuidoras',
 ];
 
 export default function RubrosMarquee() {
@@ -23,14 +22,17 @@ export default function RubrosMarquee() {
       <motion.div
         className="flex w-max items-center gap-6"
         animate={{ x: ['0%', '-50%'] }}
-        transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+        transition={{ duration: 26, repeat: Infinity, ease: 'linear' }}
       >
         {items.map((rubro, idx) => (
           <div key={`${rubro}-${idx}`} className="flex items-center gap-6 whitespace-nowrap">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#f1e7d5] sm:text-sm">
               {rubro}
             </span>
-            <span className="h-1.5 w-1.5 rounded-full bg-[#ffd36d] shadow-[0_0_8px_#ffd36d]" aria-hidden="true" />
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-[#ffd36d] shadow-[0_0_8px_#ffd36d]"
+              aria-hidden="true"
+            />
           </div>
         ))}
       </motion.div>

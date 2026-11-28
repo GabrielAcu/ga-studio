@@ -96,13 +96,13 @@ export default function PlanRecommender() {
               <div
                 key={q.id}
                 className={`h-1.5 flex-1 rounded-full transition-colors ${
-                  idx <= step ? 'bg-violet-500' : 'bg-white/10'
+                  idx <= step ? 'bg-[#ffd36d]' : 'bg-white/10'
                 }`}
               />
             ))}
           </div>
 
-          <h3 className="text-lg font-bold text-white sm:text-xl">
+          <h3 className="text-lg font-bold text-[#fffaf0] sm:text-xl">
             {questions[step].title}
           </h3>
 
@@ -112,7 +112,7 @@ export default function PlanRecommender() {
                 key={opt.value}
                 type="button"
                 onClick={() => handleSelect(questions[step].id, opt.value)}
-                className="rounded-xl border border-white/10 bg-[#0b0b11]/80 px-4 py-3.5 text-left text-sm font-medium text-slate-200 transition-all hover:border-violet-500/60 hover:bg-violet-500/15 hover:text-white"
+                className="rounded-xl border border-[#ffe0a4]/20 bg-[#0d1b26]/85 px-4 py-3.5 text-left text-sm font-medium text-[#d9e4ec] transition-all hover:border-[#ffd36d] hover:bg-[#193347] hover:text-[#fffaf0]"
               >
                 {opt.label}
               </button>
@@ -126,14 +126,14 @@ export default function PlanRecommender() {
           className="mt-5 grid items-center gap-6 md:grid-cols-12"
         >
           <div className="md:col-span-7">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
               <CheckCircle2 className="h-4 w-4" />
               Plan recomendado para vos
             </p>
-            <h3 className="mt-1.5 text-2xl font-extrabold text-white sm:text-3xl">
+            <h3 className="mt-1.5 text-2xl font-extrabold text-[#fffaf0] sm:text-3xl">
               Plan {recommendedPlan.name}{' '}
-              <span className="text-base font-semibold text-violet-300">
-                ({recommendedPlan.badge})
+              <span className="text-base font-semibold text-[#ffd36d]">
+                ({recommendedPlan.priceLabel})
               </span>
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">

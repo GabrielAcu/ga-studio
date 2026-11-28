@@ -66,12 +66,12 @@ export default function FinalCtaSection() {
                 </WhatsAppButton>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-slate-400">
+              <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-[#c7d7e2]">
                 <span>¿Preferís escribir por correo?</span>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-violet-200 transition-colors hover:bg-white/10"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#ffe0a4]/25 bg-[#0d1b26]/80 px-3 py-1.5 text-xs font-semibold text-[#ffd36d] transition-colors hover:border-[#ffd36d]"
                 >
                   {copied ? (
                     <>
@@ -92,16 +92,16 @@ export default function FinalCtaSection() {
             <div className="lg:col-span-6">
               <form
                 onSubmit={handleFormSubmit}
-                className="rounded-2xl border border-white/10 bg-[#0c0c12]/90 p-5 sm:p-6"
+                className="rounded-2xl border border-[#ffe0a4]/18 bg-[#0d1b26]/90 p-5 sm:p-6"
               >
-                <h3 className="text-base font-bold text-white">Armá tu consulta rápida</h3>
-                <p className="mt-1 text-xs text-slate-400">
+                <h3 className="text-base font-bold text-[#fffaf0]">Armá tu consulta rápida</h3>
+                <p className="mt-1 text-xs text-[#b9ccd9]">
                   Completá estos datos y enviamos el mensaje listo por WhatsApp o por email.
                 </p>
 
                 <div className="mt-4 space-y-3.5">
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="contact-name" className="block text-xs font-medium text-[#d9e4ec]">
                       Tu nombre
                     </label>
                     <input
@@ -110,19 +110,19 @@ export default function FinalCtaSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Ej: Laura, Martín..."
-                      className="mt-1 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#ffe0a4]/20 bg-[#132635] px-3.5 py-2.5 text-sm text-[#fffaf0] placeholder:text-[#8aa4b8] focus:border-[#ffd36d] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-type" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="contact-type" className="block text-xs font-medium text-[#d9e4ec]">
                       ¿Qué tipo de proyecto buscás?
                     </label>
                     <select
                       id="contact-type"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-white/10 bg-[#13131a] px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#ffe0a4]/20 bg-[#132635] px-3.5 py-2.5 text-sm text-[#fffaf0] focus:border-[#ffd36d] focus:outline-none"
                     >
                       <option value="Página web para negocio">Página web para negocio (Presencia / Impulso)</option>
                       <option value="Catálogo con pedidos por WhatsApp">Catálogo con pedidos por WhatsApp (Venta)</option>
@@ -133,16 +133,16 @@ export default function FinalCtaSection() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-details" className="block text-xs font-medium text-slate-300">
-                      Contame brevemente tu idea (opcional)
+                    <label htmlFor="contact-details" className="block text-xs font-medium text-[#d9e4ec]">
+                      Contanos brevemente tu idea (opcional)
                     </label>
                     <textarea
                       id="contact-details"
                       rows={3}
                       value={details}
                       onChange={(e) => setDetails(e.target.value)}
-                      placeholder="Ej: Tengo una barbería y quiero mostrar mis servicios y turnos por WhatsApp..."
-                      className="mt-1 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                      placeholder="Ej: Tengo un servicio de construcciones y quiero mostrar mis trabajos y recibir consultas..."
+                      className="mt-1 w-full rounded-xl border border-[#ffe0a4]/20 bg-[#132635] px-3.5 py-2.5 text-sm text-[#fffaf0] placeholder:text-[#8aa4b8] focus:border-[#ffd36d] focus:outline-none"
                     />
                   </div>
                 </div>

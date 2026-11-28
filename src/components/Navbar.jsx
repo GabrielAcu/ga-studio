@@ -26,7 +26,7 @@ export default function Navbar() {
         >
           <img
             src={siteConfig.avatarUrl}
-            alt={siteConfig.brandName}
+            alt="Foto de Gabriel Acuña — GA Studio"
             className="h-10 w-10 rounded-xl border-2 border-[#ffd36d]/60 object-cover transition-transform duration-200 group-hover:scale-105"
           />
           <div className="leading-tight">

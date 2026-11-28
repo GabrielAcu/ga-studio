@@ -87,8 +87,8 @@ export const whyUsPoints = [
     description: 'Cada negocio, docente o emprendimiento tiene una necesidad distinta y así se diseña.',
   },
   {
-    title: 'Comunicación directa conmigo',
-    description: 'Hablás directamente con quien diseña y programa tu proyecto, sin intermediarios ni vueltas.',
+    title: 'Comunicación directa con Gabriel',
+    description: 'En GA Studio hablás directo con quien diseña y programa tu proyecto, sin intermediarios ni vueltas.',
   },
   {
     title: 'Pensado primero para celular',

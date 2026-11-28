@@ -67,14 +67,14 @@ export default function ProjectModal({ project, onClose }) {
             {/* Preview switcher */}
             <div className="p-5 sm:p-6">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex rounded-xl border border-white/10 bg-[#0a0a0f] p-1">
+                <div className="inline-flex rounded-xl border border-[#ffe0a4]/20 bg-[#0d1b26] p-1">
                   <button
                     type="button"
                     onClick={() => setViewMode('image')}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                       viewMode === 'image'
-                        ? 'bg-violet-600 text-white'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'bg-[#ffd36d] text-[#132635]'
+                        : 'text-[#b9ccd9] hover:text-[#fffaf0]'
                     }`}
                   >
                     <ImageIcon className="h-3.5 w-3.5" />
@@ -83,10 +83,10 @@ export default function ProjectModal({ project, onClose }) {
                   <button
                     type="button"
                     onClick={() => setViewMode('live')}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                       viewMode === 'live'
-                        ? 'bg-violet-600 text-white'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'bg-[#ffd36d] text-[#132635]'
+                        : 'text-[#b9ccd9] hover:text-[#fffaf0]'
                     }`}
                   >
                     <MonitorPlay className="h-3.5 w-3.5" />
@@ -99,14 +99,14 @@ export default function ProjectModal({ project, onClose }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackProjectDemoClick(project.name, project.liveUrl)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-300 hover:text-violet-200"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ffd36d] hover:text-[#fff0cf]"
                 >
                   <span>Abrir en pantalla completa</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0f]">
+              <div className="overflow-hidden rounded-2xl border border-[#ffe0a4]/18 bg-[#09141d]">
                 {viewMode === 'image' ? (
                   <img
                     src={project.image}
@@ -125,28 +125,28 @@ export default function ProjectModal({ project, onClose }) {
               </div>
 
               {/* Case study details */}
-              <p className="mt-5 text-sm leading-relaxed text-slate-300 sm:text-base">
+              <p className="mt-5 text-sm leading-relaxed text-[#d9e4ec] sm:text-base">
                 {project.summary}
               </p>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-white/8 bg-[#0b0b11] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-violet-300">
+                <div className="rounded-2xl border border-[#ffe0a4]/15 bg-[#0d1b26] p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
                     Qué problema resolvía
                   </p>
-                  <p className="mt-1.5 text-sm text-slate-300">{project.problem}</p>
+                  <p className="mt-1.5 text-sm text-[#d1dfe9]">{project.problem}</p>
                 </div>
-                <div className="rounded-2xl border border-white/8 bg-[#0b0b11] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+                <div className="rounded-2xl border border-[#ffe0a4]/15 bg-[#0d1b26] p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
                     Qué se desarrolló
                   </p>
-                  <p className="mt-1.5 text-sm text-slate-300">{project.solution}</p>
+                  <p className="mt-1.5 text-sm text-[#d1dfe9]">{project.solution}</p>
                 </div>
-                <div className="rounded-2xl border border-white/8 bg-[#0b0b11] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                <div className="rounded-2xl border border-[#ffe0a4]/15 bg-[#0d1b26] p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
                     Resultado
                   </p>
-                  <p className="mt-1.5 text-sm text-slate-300">{project.result}</p>
+                  <p className="mt-1.5 text-sm text-[#d1dfe9]">{project.result}</p>
                 </div>
               </div>
 
