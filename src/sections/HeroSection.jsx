@@ -1,13 +1,21 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, GraduationCap, Sparkles, MapPin, ShieldCheck, Clock } from 'lucide-react';
+import {
+  ArrowRight,
+  GraduationCap,
+  Sparkles,
+  MapPin,
+  ShieldCheck,
+  Clock,
+  CheckCircle2,
+} from 'lucide-react';
 import { siteConfig } from '../config/site';
 import { buildHangingOrnaments } from '../utils/xmasSvg';
 import { isChristmasSeason } from '../utils/season';
 import WhatsAppButton from '../components/WhatsAppButton';
 import TypewriterText from '../components/TypewriterText';
-import HeroPhoneWidget from '../components/HeroPhoneWidget';
+import HeroShowcase from '../components/HeroShowcase';
 
 const heroPhrases = [
   'vender más.',
@@ -21,13 +29,13 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
   const inXmas = isChristmasSeason();
 
   return (
-    <section className="relative flex min-h-[calc(100svh-65px)] items-end overflow-hidden pb-14 pt-24 sm:items-center sm:pb-18 sm:pt-14">
-      {/* Foto completa al 100% + velo direccional estilo Operación Historia */}
+    <section className="relative flex min-h-[calc(100svh-65px)] items-center overflow-hidden pb-14 pt-10 sm:pb-18 sm:pt-14">
+      {/* Fondo atmosférico basado en proyectos reales con velo direccional Petróleo */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <img
-          src="/images/hero-bg.jpg"
+          src="/images/projects/gabriel-construcciones.jpg"
           alt=""
-          className="h-full w-full object-cover object-[68%_center] brightness-110 contrast-105 sm:object-center"
+          className="h-full w-full object-cover object-center opacity-30 blur-[2px] scale-105"
         />
         <div className="hero-veil absolute inset-0" />
         {festiveMode && (
@@ -70,7 +78,7 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-7"
+            className="lg:col-span-6"
           >
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ffe0a4]/30 bg-[#0d1b26]/85 px-3.5 py-1.5 text-xs font-medium text-[#fff0cf] backdrop-blur-md">
@@ -90,7 +98,7 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
               )}
             </div>
 
-            <h1 className="mt-5 text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-[#fffaf0] sm:text-5xl lg:text-[3.2rem]">
+            <h1 className="mt-5 text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-[#fffaf0] sm:text-5xl lg:text-[3.05rem]">
               <span className="block">Páginas web para negocios que necesitan</span>
               <span className="mt-1 block h-[1.3em] whitespace-nowrap bg-gradient-to-r from-[#ffd36d] via-[#ffe89c] to-[#f5b942] bg-clip-text text-transparent">
                 <TypewriterText phrases={heroPhrases} />
@@ -98,11 +106,9 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
             </h1>
 
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[#e1ebf2] sm:text-lg">
-              No solo estar online: en <strong className="text-[#fffaf0]">GA Studio</strong> creamos{' '}
-              <strong className="font-semibold text-[#ffd36d]">
-                sitios interactivos y catálogos con pedidos por WhatsApp
-              </strong>{' '}
-              con trato directo con Gabriel.
+              Mirá a la derecha nuestras <strong className="text-[#fffaf0]">webs reales online</strong>{' '}
+              o probá cómo quedaría tu negocio en el celular. En{' '}
+              <strong className="text-[#ffd36d]">GA Studio</strong> hablás directo con Gabriel.
             </p>
 
             {/* Primary CTAs */}
@@ -112,31 +118,35 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
                 source="hero_primary"
                 size="lg"
               >
-                Quiero mi página web
+                Pedir boceto sin cargo
               </WhatsAppButton>
 
               <Link
                 to="/planes"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#ffe0a4]/35 bg-[#132635]/80 px-6 py-3.5 text-base font-semibold text-[#fffaf0] backdrop-blur-md transition-colors hover:border-[#ffd36d]/70 hover:bg-[#1b364b]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#ffe0a4]/35 bg-[#132635]/80 px-5 py-3.5 text-sm font-semibold text-[#fffaf0] backdrop-blur-md transition-colors hover:border-[#ffd36d]/70 hover:bg-[#1b364b] sm:text-base"
               >
-                <span>Ver planes desde $150.000</span>
+                <span>Planes desde $150.000</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
-            {/* Trust & Risk-Free Guarantee pills */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#d1dfe9] sm:text-sm">
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-4 w-4 text-[#ffd36d]" />
-                Online en 5 a 10 días
+            {/* Trust, speed & risk-free guarantee right above the fold */}
+            <div className="mt-6 grid grid-cols-1 gap-2 rounded-2xl border border-[#ffe0a4]/20 bg-[#0d1b26]/75 p-3.5 text-xs text-[#d9e4ec] backdrop-blur-md sm:grid-cols-3">
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#ffd36d]" />
+                3 webs reales online
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-[#ffd36d]" />
-                Propuesta inicial sin cargo
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <Clock className="h-4 w-4 shrink-0 text-[#ffd36d]" />
+                Lista en 5 a 10 días
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#ffd36d]" />
+                Boceto sin compromiso
               </span>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-1.5 text-xs text-[#ffe89c]/90 sm:text-sm">
+            <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs text-[#ffe89c]/90 sm:text-sm">
               <GraduationCap className="h-4 w-4 shrink-0 text-[#ffd36d]" />
               <span>¿Sos docente?</span>
               <Link
@@ -148,14 +158,14 @@ export default function HeroSection({ onTriggerSurprise, festiveMode }) {
             </div>
           </motion.div>
 
-          {/* Right column: Celular interactivo EN VIVO en los primeros 5 segundos */}
+          {/* Right column: Vitrina real en Notebook + Celular interactivo */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12 }}
-            className="lg:col-span-5"
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="lg:col-span-6"
           >
-            <HeroPhoneWidget />
+            <HeroShowcase />
           </motion.div>
         </div>
       </div>
