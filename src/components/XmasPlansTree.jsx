@@ -1,13 +1,14 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, Sparkles } from 'lucide-react';
 import {
-  buildChristmasTreeSVG,
   buildGiftBoxSVG,
   buildPineGarlandSVG,
   buildSnowBankSVG,
 } from '../utils/xmasSvg';
 import WhatsAppButton from './WhatsAppButton';
+
+const ChristmasTree3D = lazy(() => import('./ChristmasTree3D'));
 
 const planGifts = [
   {
@@ -71,7 +72,6 @@ export default function XmasPlansTree() {
   const [activeGift, setActiveGift] = useState(null);
 
   const topGarland = useMemo(() => buildPineGarlandSVG(1100), []);
-  const treeSvg = useMemo(() => buildChristmasTreeSVG(), []);
   const snowBank = useMemo(() => buildSnowBankSVG(), []);
   const giftSvgs = useMemo(
     () => planGifts.map((g, i) => buildGiftBoxSVG(g.boxColor, g.ribbonColor, i)),
@@ -138,14 +138,19 @@ export default function XmasPlansTree() {
           </div>
         </div>
 
-        {/* Right Stage: Arbolito + 3 regalos sobre la nieve */}
+        {/* Right Stage: Arbolito 3D interactivo + 3 regalos sobre la nieve */}
         <div className="flex flex-col items-center lg:col-span-6">
-          <div
-            className="w-full max-w-[330px] drop-shadow-[0_18px_28px_rgba(0,0,0,0.55)]"
-            dangerouslySetInnerHTML={{ __html: treeSvg }}
-          />
+          <Suspense
+            fallback={
+              <div className="flex aspect-[4/5] w-full max-w-[380px] items-center justify-center rounded-2xl border border-white/10 bg-black/15 text-xs text-amber-100/70">
+                Cargando arbolito 3D...
+              </div>
+            }
+          >
+            <ChristmasTree3D />
+          </Suspense>
 
-          <div className="relative z-10 -mt-12 grid w-full max-w-[440px] grid-cols-3 gap-3">
+          <div className="relative z-10 mt-4 grid w-full max-w-[440px] grid-cols-3 gap-3">
             {planGifts.map((gift, idx) => {
               const isOpened = openedIds.includes(gift.id);
               return (
