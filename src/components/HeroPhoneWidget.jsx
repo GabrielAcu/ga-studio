@@ -111,8 +111,8 @@ export default function HeroPhoneWidget() {
               onClick={() => handleSelectDemo(demo)}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-all active:scale-95 ${
                 isSelected
-                  ? 'border-[#ffd36d] bg-[#ffd36d] text-[#132635] shadow-md shadow-amber-500/20'
-                  : 'border-[#ffe0a4]/25 bg-[#0d1b26]/85 text-[#d9e4ec] backdrop-blur-md hover:border-[#ffd36d]/60'
+                  ? 'border-[#facc15] bg-[#facc15] text-[#050c26] shadow-md'
+                  : 'border-blue-400/25 bg-[#0b1a4d]/85 text-blue-100 backdrop-blur-md hover:border-[#2ee8b7]/60'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -123,13 +123,13 @@ export default function HeroPhoneWidget() {
       </div>
 
       {/* Interactive Phone Frame */}
-      <div className="rounded-[2.2rem] border-[5px] border-[#ffe0a4]/25 bg-[#09141d]/95 p-3 shadow-2xl shadow-black/60 backdrop-blur-md">
+      <div className="rounded-[2.2rem] border-[5px] border-blue-400/30 bg-[#04091e]/95 p-3 shadow-2xl shadow-black/60 backdrop-blur-md">
         <div className="mx-auto mb-2.5 flex items-center justify-between px-3">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#ffd36d]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#2ee8b7]">
             Probá tu futura web
           </span>
           <div className="h-4 w-20 rounded-full bg-white/10" />
-          <span className="text-[10px] text-[#9cb4c5]">En vivo</span>
+          <span className="text-[10px] text-blue-200/75">En vivo</span>
         </div>
 
         <AnimatePresence mode="wait">
@@ -139,18 +139,18 @@ export default function HeroPhoneWidget() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22 }}
-            className="rounded-[1.5rem] border border-[#ffe0a4]/18 bg-gradient-to-b from-[#173044] to-[#0e1f2c] p-4"
+            className="rounded-[1.5rem] border border-blue-400/20 bg-gradient-to-b from-[#0d1f5c] to-[#060f30] p-4"
           >
             <div className="flex items-center justify-between">
-              <span className="rounded-full border border-[#ffd36d]/35 bg-[#ffd36d]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#ffd36d]">
+              <span className="rounded-full border border-[#2ee8b7]/40 bg-[#2ee8b7]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#2ee8b7]">
                 {active.brand}
               </span>
-              <span className="text-[11px] text-[#c7d7e2]">
-                Elegidos: <strong className="text-[#fffaf0]">{selectedItems.length}</strong>
+              <span className="text-[11px] text-blue-100/80">
+                Elegidos: <strong className="text-white">{selectedItems.length}</strong>
               </span>
             </div>
 
-            <h2 className="mt-2.5 text-base font-extrabold leading-snug text-[#fffaf0]">
+            <h2 className="mt-2.5 text-base font-extrabold leading-snug text-white">
               {active.headline}
             </h2>
 
@@ -164,23 +164,23 @@ export default function HeroPhoneWidget() {
                     onClick={() => toggleItem(item.name)}
                     className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left transition-all active:scale-[0.98] ${
                       checked
-                        ? 'border-[#ffd36d]/70 bg-[#ffd36d]/15'
-                        : 'border-[#ffe0a4]/12 bg-[#0b1721]/80 hover:border-[#ffe0a4]/35'
+                        ? 'border-[#2ee8b7]/70 bg-[#2ee8b7]/15'
+                        : 'border-blue-400/15 bg-[#04091e]/80 hover:border-blue-400/40'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <span
                         className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                           checked
-                            ? 'border-[#ffd36d] bg-[#ffd36d] text-[#132635]'
-                            : 'border-[#ffe0a4]/30'
+                            ? 'border-[#2ee8b7] bg-[#2ee8b7] text-[#050c26]'
+                            : 'border-blue-300/35'
                         }`}
                       >
                         {checked && <Check className="h-3 w-3 stroke-[3]" />}
                       </span>
-                      <span className="text-xs font-semibold text-[#fffaf0]">{item.name}</span>
+                      <span className="text-xs font-semibold text-white">{item.name}</span>
                     </div>
-                    <span className="text-xs font-bold text-[#ffd36d]">{item.price}</span>
+                    <span className="text-xs font-bold text-[#facc15]">{item.price}</span>
                   </button>
                 );
               })}
@@ -189,7 +189,7 @@ export default function HeroPhoneWidget() {
             <button
               type="button"
               onClick={() => setPreviewSent((s) => !s)}
-              className="mt-3.5 flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-extrabold text-slate-950 transition-all hover:bg-emerald-400 active:scale-95"
+              className="mt-3.5 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#facc15] px-3 py-2.5 text-xs font-extrabold text-[#050c26] transition-all hover:bg-[#fde047] active:scale-95"
             >
               <MessageCircle className="h-4 w-4" />
               <span>

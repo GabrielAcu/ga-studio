@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Mail, Send, Copy, Check } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
@@ -36,9 +36,9 @@ export default function FinalCtaSection() {
   );
 
   return (
-    <section id="contacto" className="scroll-mt-20 border-t border-[#ffe0a4]/12 bg-[#0f202d] py-20">
+    <section id="contacto" className="scroll-mt-20 border-t border-[#60a5fa]/12 bg-[#071238] py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-3xl border border-[#ffd36d]/30 bg-gradient-to-br from-[#193245] via-[#132635] to-[#0d1b26] p-6 sm:p-10 lg:p-12">
+        <div className="overflow-hidden rounded-3xl border border-[#2ee8b7]/30 bg-gradient-to-br from-[#102466] via-[#0b1a4d] to-[#050c26] p-6 sm:p-10 lg:p-12">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* Left CTA */}
             <div className="lg:col-span-6">
@@ -66,12 +66,12 @@ export default function FinalCtaSection() {
                 </WhatsAppButton>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-[#c7d7e2]">
+              <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-[#bfdbfe]">
                 <span>¿Preferís escribir por correo?</span>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#ffe0a4]/25 bg-[#0d1b26]/80 px-3 py-1.5 text-xs font-semibold text-[#ffd36d] transition-colors hover:border-[#ffd36d]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#60a5fa]/25 bg-[#050c26]/80 px-3 py-1.5 text-xs font-semibold text-[#2ee8b7] transition-colors hover:border-[#2ee8b7]"
                 >
                   {copied ? (
                     <>
@@ -92,16 +92,16 @@ export default function FinalCtaSection() {
             <div className="lg:col-span-6">
               <form
                 onSubmit={handleFormSubmit}
-                className="rounded-2xl border border-[#ffe0a4]/18 bg-[#0d1b26]/90 p-5 sm:p-6"
+                className="rounded-2xl border border-[#60a5fa]/18 bg-[#050c26]/90 p-5 sm:p-6"
               >
-                <h3 className="text-base font-bold text-[#fffaf0]">Armá tu consulta rápida</h3>
-                <p className="mt-1 text-xs text-[#b9ccd9]">
+                <h3 className="text-base font-bold text-[#ffffff]">Armá tu consulta rápida</h3>
+                <p className="mt-1 text-xs text-[#93c5fd]">
                   Completá estos datos y enviamos el mensaje listo por WhatsApp o por email.
                 </p>
 
                 <div className="mt-4 space-y-3.5">
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-medium text-[#d9e4ec]">
+                    <label htmlFor="contact-name" className="block text-xs font-medium text-[#dbeafe]">
                       Tu nombre
                     </label>
                     <input
@@ -110,19 +110,19 @@ export default function FinalCtaSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Ej: Laura, Martín..."
-                      className="mt-1 w-full rounded-xl border border-[#ffe0a4]/20 bg-[#132635] px-3.5 py-2.5 text-sm text-[#fffaf0] placeholder:text-[#8aa4b8] focus:border-[#ffd36d] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#60a5fa]/20 bg-[#0b1a4d] px-3.5 py-2.5 text-sm text-[#ffffff] placeholder:text-[#8aa4b8] focus:border-[#2ee8b7] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-type" className="block text-xs font-medium text-[#d9e4ec]">
+                    <label htmlFor="contact-type" className="block text-xs font-medium text-[#dbeafe]">
                       ¿Qué tipo de proyecto buscás?
                     </label>
                     <select
                       id="contact-type"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#ffe0a4]/20 bg-[#132635] px-3.5 py-2.5 text-sm text-[#fffaf0] focus:border-[#ffd36d] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#60a5fa]/20 bg-[#0b1a4d] px-3.5 py-2.5 text-sm text-[#ffffff] focus:border-[#2ee8b7] focus:outline-none"
                     >
                       <option value="Página web para negocio">Página web para negocio (Presencia / Impulso)</option>
                       <option value="Catálogo con pedidos por WhatsApp">Catálogo con pedidos por WhatsApp (Venta)</option>
@@ -133,7 +133,7 @@ export default function FinalCtaSection() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-details" className="block text-xs font-medium text-[#d9e4ec]">
+                    <label htmlFor="contact-details" className="block text-xs font-medium text-[#dbeafe]">
                       Contanos brevemente tu idea (opcional)
                     </label>
                     <textarea
@@ -142,7 +142,7 @@ export default function FinalCtaSection() {
                       value={details}
                       onChange={(e) => setDetails(e.target.value)}
                       placeholder="Ej: Tengo un servicio de construcciones y quiero mostrar mis trabajos y recibir consultas..."
-                      className="mt-1 w-full rounded-xl border border-[#ffe0a4]/20 bg-[#132635] px-3.5 py-2.5 text-sm text-[#fffaf0] placeholder:text-[#8aa4b8] focus:border-[#ffd36d] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#60a5fa]/20 bg-[#0b1a4d] px-3.5 py-2.5 text-sm text-[#ffffff] placeholder:text-[#8aa4b8] focus:border-[#2ee8b7] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -150,7 +150,7 @@ export default function FinalCtaSection() {
                 <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
                   <button
                     type="submit"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f5b942] to-[#ffd36d] px-4 py-2.5 text-sm font-extrabold text-[#132635] shadow-[0_4px_0_#b9831e] transition-all hover:brightness-105"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#facc15] to-[#2ee8b7] px-4 py-2.5 text-sm font-extrabold text-[#0b1a4d] shadow-[0_4px_0_#ca8a04] transition-all hover:brightness-105"
                   >
                     <Send className="h-4 w-4" />
                     Enviar por WhatsApp

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projects, projectCategories } from '../data/projects';
@@ -27,15 +27,15 @@ export default function ProjectsPage() {
   });
 
   return (
-    <main className="min-h-[80vh] bg-[#0d1b26]">
-      <section className="relative overflow-hidden border-b border-[#ffe0a4]/15 py-14 sm:py-20">
+    <main className="min-h-[80vh] bg-[#050c26]">
+      <section className="relative overflow-hidden border-b border-[#60a5fa]/15 py-14 sm:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <img
             src="/images/hero-bg.jpg"
             alt=""
             className="h-full w-full object-cover object-center brightness-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0d1b26]/70 via-[#0d1b26]/82 to-[#0d1b26]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#050c26]/70 via-[#050c26]/82 to-[#050c26]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -61,8 +61,8 @@ export default function ProjectsPage() {
                     aria-selected={active}
                     onClick={() => setActiveCategory(cat.id)}
                     className={`rounded-full px-4 py-2 text-sm font-bold transition-all ${active
-                      ? 'bg-gradient-to-r from-[#f5b942] to-[#ffd36d] text-[#132635] shadow-lg shadow-amber-500/20'
-                      : 'border border-[#ffe0a4]/20 bg-[#132635]/80 text-[#d9e4ec] backdrop-blur-md hover:border-[#ffd36d]/50 hover:text-[#fffaf0]'
+                      ? 'bg-gradient-to-r from-[#facc15] to-[#2ee8b7] text-[#0b1a4d] shadow-lg shadow-amber-500/20'
+                      : 'border border-[#60a5fa]/20 bg-[#0b1a4d]/80 text-[#dbeafe] backdrop-blur-md hover:border-[#2ee8b7]/50 hover:text-[#ffffff]'
                       }`}
                   >
                     {cat.label}
@@ -72,14 +72,14 @@ export default function ProjectsPage() {
             </div>
 
             <div className="relative w-full md:w-64">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#b9ccd9]" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#93c5fd]" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar proyecto..."
                 aria-label="Buscar proyecto"
-                className="w-full rounded-xl border border-[#ffe0a4]/20 bg-[#132635]/90 py-2.5 pl-10 pr-4 text-sm text-[#fffaf0] placeholder:text-[#9cb4c5] backdrop-blur-md focus:border-[#ffd36d] focus:outline-none"
+                className="w-full rounded-xl border border-[#60a5fa]/20 bg-[#0b1a4d]/90 py-2.5 pl-10 pr-4 text-sm text-[#ffffff] placeholder:text-[#9cb4c5] backdrop-blur-md focus:border-[#2ee8b7] focus:outline-none"
               />
             </div>
           </div>
@@ -112,9 +112,9 @@ export default function ProjectsPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="rounded-2xl border border-[#ffe0a4]/20 bg-[#132635] p-10 text-center"
+                className="rounded-2xl border border-[#60a5fa]/20 bg-[#0b1a4d] p-10 text-center"
               >
-                <p className="text-sm text-[#d9e4ec]">
+                <p className="text-sm text-[#dbeafe]">
                   No encontramos proyectos con ese filtro. Probá eligiendo{' '}
                   <button
                     type="button"
@@ -122,7 +122,7 @@ export default function ProjectsPage() {
                       setActiveCategory('todos');
                       setQuery('');
                     }}
-                    className="font-bold text-[#ffd36d] underline"
+                    className="font-bold text-[#2ee8b7] underline"
                   >
                     Todos
                   </button>

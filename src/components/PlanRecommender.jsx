@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, RotateCcw, CheckCircle2 } from 'lucide-react';
 import { plans } from '../data/plans';
@@ -65,9 +65,9 @@ export default function PlanRecommender() {
     : '';
 
   return (
-    <div className="rounded-3xl border border-[#ffd36d]/35 bg-gradient-to-br from-[#193245] via-[#132635] to-[#0f202d] p-6 sm:p-8">
+    <div className="rounded-3xl border border-[#2ee8b7]/35 bg-gradient-to-br from-[#102466] via-[#0b1a4d] to-[#071238] p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#ffd36d]/40 bg-[#ffd36d]/15 px-3 py-1 text-xs font-bold text-[#ffd36d]">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#2ee8b7]/40 bg-[#2ee8b7]/15 px-3 py-1 text-xs font-bold text-[#2ee8b7]">
           <Sparkles className="h-3.5 w-3.5" />
           Recomendador interactivo
         </span>
@@ -96,13 +96,13 @@ export default function PlanRecommender() {
               <div
                 key={q.id}
                 className={`h-1.5 flex-1 rounded-full transition-colors ${
-                  idx <= step ? 'bg-[#ffd36d]' : 'bg-white/10'
+                  idx <= step ? 'bg-[#2ee8b7]' : 'bg-white/10'
                 }`}
               />
             ))}
           </div>
 
-          <h3 className="text-lg font-bold text-[#fffaf0] sm:text-xl">
+          <h3 className="text-lg font-bold text-[#ffffff] sm:text-xl">
             {questions[step].title}
           </h3>
 
@@ -112,7 +112,7 @@ export default function PlanRecommender() {
                 key={opt.value}
                 type="button"
                 onClick={() => handleSelect(questions[step].id, opt.value)}
-                className="rounded-xl border border-[#ffe0a4]/20 bg-[#0d1b26]/85 px-4 py-3.5 text-left text-sm font-medium text-[#d9e4ec] transition-all hover:border-[#ffd36d] hover:bg-[#193347] hover:text-[#fffaf0]"
+                className="rounded-xl border border-[#60a5fa]/20 bg-[#050c26]/85 px-4 py-3.5 text-left text-sm font-medium text-[#dbeafe] transition-all hover:border-[#2ee8b7] hover:bg-[#102466] hover:text-[#ffffff]"
               >
                 {opt.label}
               </button>
@@ -126,13 +126,13 @@ export default function PlanRecommender() {
           className="mt-5 grid items-center gap-6 md:grid-cols-12"
         >
           <div className="md:col-span-7">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2ee8b7]">
               <CheckCircle2 className="h-4 w-4" />
               Plan recomendado para vos
             </p>
-            <h3 className="mt-1.5 text-2xl font-extrabold text-[#fffaf0] sm:text-3xl">
+            <h3 className="mt-1.5 text-2xl font-extrabold text-[#ffffff] sm:text-3xl">
               Plan {recommendedPlan.name}{' '}
-              <span className="text-base font-semibold text-[#ffd36d]">
+              <span className="text-base font-semibold text-[#2ee8b7]">
                 ({recommendedPlan.priceLabel})
               </span>
             </h3>

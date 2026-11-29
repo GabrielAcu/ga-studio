@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Sparkles, X, Snowflake, Gift } from 'lucide-react';
@@ -135,7 +135,7 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
             initial={{ opacity: 0, y: 36, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            className="fixed left-4 right-4 top-20 z-[65] mx-auto max-w-lg rounded-2xl border border-[#ffd36d]/50 bg-gradient-to-br from-[#162d3f] via-[#132635] to-[#0d1b26] p-5 shadow-2xl shadow-black/75 backdrop-blur-xl sm:bottom-6 sm:left-6 sm:right-auto sm:top-auto"
+            className="fixed left-4 right-4 top-20 z-[65] mx-auto max-w-lg rounded-2xl border border-[#2ee8b7]/50 bg-gradient-to-br from-[#0d1f5c] via-[#0b1a4d] to-[#050c26] p-5 shadow-2xl shadow-black/75 backdrop-blur-xl sm:bottom-6 sm:left-6 sm:right-auto sm:top-auto"
           >
             <div className="flex items-start justify-between gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-200">

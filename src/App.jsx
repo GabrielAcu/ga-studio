@@ -17,8 +17,8 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 
 function PageFallback() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-[#0d1b26]">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#ffd36d]/30 border-t-[#ffd36d]" />
+    <div className="flex min-h-[60vh] items-center justify-center bg-[#050c26]">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#2ee8b7]/30 border-t-[#2ee8b7]" />
     </div>
   );
 }
@@ -45,7 +45,7 @@ function AppShell() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0d1b26] text-[#fffaf0]">
+    <div className="flex min-h-screen flex-col bg-[#050c26] text-white">
       <ScrollProgress />
       <Navbar />
       <div className="flex-1">

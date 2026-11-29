@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   GraduationCap,
@@ -25,41 +25,41 @@ export default function EducationalPage() {
   }, []);
 
   return (
-    <main className="bg-[#0d1b26]">
+    <main className="bg-[#050c26]">
       {/* Hero educativo con fondo visual */}
-      <section className="relative overflow-hidden border-b border-[#ffe0a4]/20 pb-14 pt-12 sm:pb-20 sm:pt-16">
+      <section className="relative overflow-hidden border-b border-[#60a5fa]/20 pb-14 pt-12 sm:pb-20 sm:pt-16">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <img
             src="/images/projects/planisferio-interactivo.png"
             alt=""
             className="h-full w-full object-cover object-center opacity-25 blur-[2px] scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0d1b26]/82 via-[#0d1b26]/86 to-[#0d1b26]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#050c26]/82 via-[#050c26]/86 to-[#050c26]" />
         </div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#b9ccd9] transition-colors hover:text-[#fffaf0]"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#93c5fd] transition-colors hover:text-[#ffffff]"
           >
             <ArrowLeft className="h-4 w-4" />
             Volver al inicio
           </Link>
 
           <div className="mt-6 max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#ffd36d]/35 bg-[#ffd36d]/12 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#2ee8b7]/35 bg-[#2ee8b7]/12 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#2ee8b7]">
               <GraduationCap className="h-4 w-4" />
               Para docentes, escuelas y estudiantes
             </span>
 
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#fffaf0] sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#ffffff] sm:text-5xl">
               ¿Tenés una idea para enseñar de una manera diferente?
             </h1>
 
-            <p className="mt-5 text-base leading-relaxed text-[#d9e4ec] sm:text-lg">
-              En <strong className="text-[#fffaf0]">GA Studio</strong> convertimos contenidos
+            <p className="mt-5 text-base leading-relaxed text-[#dbeafe] sm:text-lg">
+              En <strong className="text-[#ffffff]">GA Studio</strong> convertimos contenidos
               escolares en{' '}
-              <strong className="font-semibold text-[#ffd36d]">
+              <strong className="font-semibold text-[#2ee8b7]">
                 herramientas digitales interactivas
               </strong>{' '}
               pensadas para usar en el aula, proyectar en clase, compartir por celular o presentar
@@ -82,7 +82,7 @@ export default function EducationalPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackProjectDemoClick(planisferio.name, planisferio.liveUrl)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#ffe0a4]/30 bg-[#132635]/80 px-6 py-3.5 text-base font-semibold text-[#fffaf0] transition-colors hover:border-[#ffd36d]/60 hover:bg-[#1b364b]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#60a5fa]/30 bg-[#0b1a4d]/80 px-6 py-3.5 text-base font-semibold text-[#ffffff] transition-colors hover:border-[#2ee8b7]/60 hover:bg-[#122870]"
                 >
                   <span>Abrir Planisferio en pantalla completa</span>
                   <ExternalLink className="h-4 w-4" />
@@ -97,26 +97,26 @@ export default function EducationalPage() {
       {planisferio && (
         <section className="py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl border border-[#ffd36d]/30 bg-[#132635]/95 p-6 shadow-2xl shadow-black/35 sm:p-10">
+            <div className="rounded-3xl border border-[#2ee8b7]/30 bg-[#0b1a4d]/95 p-6 shadow-2xl shadow-black/35 sm:p-10">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2ee8b7]">
                     <Globe2 className="h-4 w-4" />
                     Proyecto destacado real
                   </span>
-                  <h2 className="mt-1 text-2xl font-extrabold text-[#fffaf0] sm:text-3xl">
+                  <h2 className="mt-1 text-2xl font-extrabold text-[#ffffff] sm:text-3xl">
                     {planisferio.name}
                   </h2>
                 </div>
 
-                <div className="inline-flex rounded-xl border border-[#ffe0a4]/20 bg-[#0d1b26] p-1">
+                <div className="inline-flex rounded-xl border border-[#60a5fa]/20 bg-[#050c26] p-1">
                   <button
                     type="button"
                     onClick={() => setLivePreview(false)}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold ${
                       !livePreview
-                        ? 'bg-[#ffd36d] text-[#132635]'
-                        : 'text-[#b9ccd9] hover:text-[#fffaf0]'
+                        ? 'bg-[#2ee8b7] text-[#0b1a4d]'
+                        : 'text-[#93c5fd] hover:text-[#ffffff]'
                     }`}
                   >
                     <ImageIcon className="h-3.5 w-3.5" />
@@ -127,8 +127,8 @@ export default function EducationalPage() {
                     onClick={() => setLivePreview(true)}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold ${
                       livePreview
-                        ? 'bg-[#ffd36d] text-[#132635]'
-                        : 'text-[#b9ccd9] hover:text-[#fffaf0]'
+                        ? 'bg-[#2ee8b7] text-[#0b1a4d]'
+                        : 'text-[#93c5fd] hover:text-[#ffffff]'
                     }`}
                   >
                     <MonitorPlay className="h-3.5 w-3.5" />
@@ -137,7 +137,7 @@ export default function EducationalPage() {
                 </div>
               </div>
 
-              <div className="mt-5 overflow-hidden rounded-2xl border border-[#ffe0a4]/18 bg-[#09141d]">
+              <div className="mt-5 overflow-hidden rounded-2xl border border-[#60a5fa]/18 bg-[#04091e]">
                 {!livePreview ? (
                   <img
                     src={planisferio.image}
@@ -154,23 +154,23 @@ export default function EducationalPage() {
               </div>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#ffe0a4]/15 bg-[#0d1b26] p-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
+                <div className="rounded-2xl border border-[#60a5fa]/15 bg-[#050c26] p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#2ee8b7]">
                     Desafío
                   </p>
-                  <p className="mt-1.5 text-sm text-[#d1dfe9]">{planisferio.problem}</p>
+                  <p className="mt-1.5 text-sm text-[#bfdbfe]">{planisferio.problem}</p>
                 </div>
-                <div className="rounded-2xl border border-[#ffe0a4]/15 bg-[#0d1b26] p-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
+                <div className="rounded-2xl border border-[#60a5fa]/15 bg-[#050c26] p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#2ee8b7]">
                     Solución
                   </p>
-                  <p className="mt-1.5 text-sm text-[#d1dfe9]">{planisferio.solution}</p>
+                  <p className="mt-1.5 text-sm text-[#bfdbfe]">{planisferio.solution}</p>
                 </div>
-                <div className="rounded-2xl border border-[#ffe0a4]/15 bg-[#0d1b26] p-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
+                <div className="rounded-2xl border border-[#60a5fa]/15 bg-[#050c26] p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#2ee8b7]">
                     En el aula
                   </p>
-                  <p className="mt-1.5 text-sm text-[#d1dfe9]">{planisferio.result}</p>
+                  <p className="mt-1.5 text-sm text-[#bfdbfe]">{planisferio.result}</p>
                 </div>
               </div>
             </div>
@@ -179,14 +179,14 @@ export default function EducationalPage() {
       )}
 
       {/* Qué podemos construir */}
-      <section className="border-t border-[#ffe0a4]/12 bg-[#0f202d] py-16">
+      <section className="border-t border-[#60a5fa]/12 bg-[#071238] py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#ffd36d]/35 bg-[#ffd36d]/12 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#ffd36d]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#2ee8b7]/35 bg-[#2ee8b7]/12 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#2ee8b7]">
               <Sparkles className="h-3.5 w-3.5" />
               Posibilidades
             </span>
-            <h2 className="mt-4 text-3xl font-extrabold text-[#fffaf0]">
+            <h2 className="mt-4 text-3xl font-extrabold text-[#ffffff]">
               Qué tipo de proyectos educativos desarrollamos
             </h2>
           </div>
@@ -195,19 +195,19 @@ export default function EducationalPage() {
             {educationalIdeas.map((idea) => (
               <div
                 key={idea}
-                className="flex items-start gap-3 rounded-2xl border border-[#ffe0a4]/16 bg-[#132635] p-5"
+                className="flex items-start gap-3 rounded-2xl border border-[#60a5fa]/16 bg-[#0b1a4d] p-5"
               >
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#ffd36d]" />
-                <p className="text-sm font-medium text-[#e1ebf2] sm:text-base">{idea}</p>
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#2ee8b7]" />
+                <p className="text-sm font-medium text-[#eff6ff] sm:text-base">{idea}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 rounded-3xl border border-[#ffd36d]/30 bg-gradient-to-r from-[#193347] via-[#132635] to-[#0f202d] p-6 text-center sm:p-10">
-            <h3 className="text-2xl font-extrabold text-[#fffaf0] sm:text-3xl">
+          <div className="mt-12 rounded-3xl border border-[#2ee8b7]/30 bg-gradient-to-r from-[#102466] via-[#0b1a4d] to-[#071238] p-6 text-center sm:p-10">
+            <h3 className="text-2xl font-extrabold text-[#ffffff] sm:text-3xl">
               ¿Tenés un tema o actividad en mente?
             </h3>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#d1dfe9] sm:text-base">
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#bfdbfe] sm:text-base">
               Contanos de qué materia es y qué te gustaría lograr con tus estudiantes. Lo pensamos
               juntos con Gabriel sin compromiso.
             </p>
@@ -224,9 +224,9 @@ export default function EducationalPage() {
                 href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
                   'Consulta por proyecto educativo interactivo'
                 )}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#ffe0a4]/30 bg-[#0d1b26]/80 px-5 py-3.5 text-sm font-semibold text-[#fffaf0] transition-colors hover:border-[#ffd36d]/60 hover:bg-[#1b364b]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#60a5fa]/30 bg-[#050c26]/80 px-5 py-3.5 text-sm font-semibold text-[#ffffff] transition-colors hover:border-[#2ee8b7]/60 hover:bg-[#122870]"
               >
-                <Mail className="h-4 w-4 text-[#ffd36d]" />
+                <Mail className="h-4 w-4 text-[#2ee8b7]" />
                 Consultar por Email
               </a>
             </div>
