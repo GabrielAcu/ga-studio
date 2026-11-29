@@ -1,43 +1,30 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Sparkles, X, Snowflake, Gift } from 'lucide-react';
 import SantaSleighSvg from './SantaSleighSvg';
-import {
-  buildPineGarlandSVG,
-  buildSidePineBranchSVG,
-  buildSnowBankSVG,
-} from '../utils/xmasSvg';
 import { isChristmasSeason } from '../utils/season';
 import WhatsAppButton from './WhatsAppButton';
 
-const snowflakes = Array.from({ length: 24 }, (_, i) => ({
+const snowflakes = Array.from({ length: 22 }, (_, i) => ({
   id: i,
-  left: `${(i * 4.2) % 100}%`,
+  left: `${(i * 4.6) % 100}%`,
   delay: (i % 6) * 0.75,
   duration: 6 + (i % 5) * 1.4,
   size: 10 + (i % 3) * 5,
 }));
 
+/**
+ * Ambientación navideña basada directamente en los bordes reales de diseño_navidad2.png:
+ * - Borde superior fotográfico (ramas de pino, pelotitas rojas y doradas, perlas y destellos)
+ * - Bordes laterales izquierdo y derecho (en PC/tablet)
+ * - Esquina/borde inferior con la gran esfera roja de copo de nieve y esferas doradas
+ * - Nevada suave + vuelo del trineo con 6 renos
+ */
 export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSignal }) {
   const [flying, setFlying] = useState(false);
   const [bannerOpen, setBannerOpen] = useState(false);
-  const [vw, setVw] = useState(() => (typeof window !== 'undefined' ? window.innerWidth : 1280));
   const inSeason = isChristmasSeason();
-
-  useEffect(() => {
-    const onResize = () => setVw(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
-  const garlandMarkup = useMemo(
-    () => buildPineGarlandSVG(Math.min(1600, Math.max(640, vw))),
-    [vw]
-  );
-  const leftBranch = useMemo(() => buildSidePineBranchSVG('left'), []);
-  const rightBranch = useMemo(() => buildSidePineBranchSVG('right'), []);
-  const snowBank = useMemo(() => buildSnowBankSVG(), []);
 
   const runSleighSequence = () => {
     setFlying(true);
@@ -82,42 +69,66 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
       <AnimatePresence>
         {festiveMode && (
           <>
-            {/* Guirnalda superior tupida con cinta roja, destellos cálidos y pelotitas rayadas */}
+            {/* Borde superior real de diseño_navidad2 (repetido suavemente en horizontal en pantallas anchas) */}
             <motion.div
               initial={{ opacity: 0, y: -24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -24 }}
               transition={{ duration: 0.6 }}
-              className="pointer-events-none fixed left-0 right-0 top-[64px] z-[48] overflow-visible"
-              dangerouslySetInnerHTML={{ __html: garlandMarkup }}
+              aria-hidden="true"
+              className="pointer-events-none fixed left-0 right-0 top-[64px] z-[48] h-28 sm:h-36 md:h-40"
+              style={{
+                backgroundImage: 'url(/images/xmas/navidad2-top.png)',
+                backgroundRepeat: 'repeat-x',
+                backgroundPosition: 'top center',
+                backgroundSize: 'auto 100%',
+              }}
             />
 
-            {/* Bordes laterales de pino con cinta roja y destellos (PC, estilo diseño_navidad1) */}
+            {/* Bordes laterales reales de diseño_navidad2 (izquierda y derecha en PC) */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -30 }}
+              exit={{ opacity: 0, x: -24 }}
               transition={{ duration: 0.6 }}
-              className="pointer-events-none fixed bottom-0 left-0 top-[76px] z-[46] hidden w-16 xl:block"
-              dangerouslySetInnerHTML={{ __html: leftBranch }}
+              aria-hidden="true"
+              className="pointer-events-none fixed bottom-0 left-0 top-[64px] z-[46] hidden w-16 lg:block xl:w-20"
+              style={{
+                backgroundImage: 'url(/images/xmas/navidad2-left.png)',
+                backgroundRepeat: 'repeat-y',
+                backgroundPosition: 'left top',
+                backgroundSize: '100% auto',
+              }}
             />
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 30 }}
+              exit={{ opacity: 0, x: 24 }}
               transition={{ duration: 0.6 }}
-              className="pointer-events-none fixed bottom-0 right-0 top-[76px] z-[46] hidden w-16 xl:block"
-              dangerouslySetInnerHTML={{ __html: rightBranch }}
+              aria-hidden="true"
+              className="pointer-events-none fixed bottom-0 right-0 top-[64px] z-[46] hidden w-16 lg:block xl:w-20"
+              style={{
+                backgroundImage: 'url(/images/xmas/navidad2-right.png)',
+                backgroundRepeat: 'repeat-y',
+                backgroundPosition: 'right top',
+                backgroundSize: '100% auto',
+              }}
             />
 
-            {/* Banco de nieve suave en el borde inferior */}
+            {/* Borde inferior real de diseño_navidad2 (esferas roja y doradas + perlas) */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
+              exit={{ opacity: 0, y: 24 }}
               transition={{ duration: 0.6 }}
-              className="pointer-events-none fixed bottom-0 left-0 right-0 z-[43]"
-              dangerouslySetInnerHTML={{ __html: snowBank }}
+              aria-hidden="true"
+              className="pointer-events-none fixed bottom-0 left-0 right-0 z-[45] h-24 sm:h-32"
+              style={{
+                backgroundImage: 'url(/images/xmas/navidad2-bottom.png)',
+                backgroundRepeat: 'repeat-x',
+                backgroundPosition: 'bottom center',
+                backgroundSize: 'auto 100%',
+              }}
             />
 
             {/* Nevada suave */}
@@ -168,7 +179,7 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
         )}
       </AnimatePresence>
 
-      {/* Aviso elegante que no tapa el botón flotante de WhatsApp */}
+      {/* Aviso elegante */}
       <AnimatePresence>
         {bannerOpen && (
           <motion.div

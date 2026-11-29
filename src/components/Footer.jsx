@@ -13,9 +13,11 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] font-extrabold text-sm text-white ring-2 ring-[#2ee8b7]/45">
-                {siteConfig.monogram}
-              </span>
+              <img
+                src={siteConfig.avatarUrl}
+                alt="Foto de Gabriel Acuña — GA Studio"
+                className="h-10 w-10 rounded-full object-cover ring-2 ring-[#2ee8b7]/60"
+              />
               <div>
                 <p className="font-extrabold text-white">{siteConfig.brandName}</p>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2ee8b7]">

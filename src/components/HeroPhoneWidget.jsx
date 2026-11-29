@@ -93,9 +93,8 @@ export default function HeroPhoneWidget() {
     );
   };
 
-  const simulatedOrderText = `Hola ${active.brand}! Quiero consultar por: ${
-    selectedItems.length > 0 ? selectedItems.join(', ') : active.items[0].name
-  }.`;
+  const simulatedOrderText = `Hola ${active.brand}! Quiero consultar por: ${selectedItems.length > 0 ? selectedItems.join(', ') : active.items[0].name
+    }.`;
 
   return (
     <div className="mx-auto w-full max-w-[360px]">
@@ -109,11 +108,10 @@ export default function HeroPhoneWidget() {
               key={demo.id}
               type="button"
               onClick={() => handleSelectDemo(demo)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-all active:scale-95 ${
-                isSelected
-                  ? 'border-[#facc15] bg-[#facc15] text-[#050c26] shadow-md'
-                  : 'border-blue-400/25 bg-[#0b1a4d]/85 text-blue-100 backdrop-blur-md hover:border-[#2ee8b7]/60'
-              }`}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-all active:scale-95 ${isSelected
+                ? 'border-[#facc15] bg-[#facc15] text-[#050c26] shadow-md'
+                : 'border-blue-400/25 bg-[#0b1a4d]/85 text-blue-100 backdrop-blur-md hover:border-[#2ee8b7]/60'
+                }`}
             >
               <Icon className="h-3.5 w-3.5" />
               <span>{demo.label}</span>
@@ -162,19 +160,17 @@ export default function HeroPhoneWidget() {
                     key={item.name}
                     type="button"
                     onClick={() => toggleItem(item.name)}
-                    className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left transition-all active:scale-[0.98] ${
-                      checked
-                        ? 'border-[#2ee8b7]/70 bg-[#2ee8b7]/15'
-                        : 'border-blue-400/15 bg-[#04091e]/80 hover:border-blue-400/40'
-                    }`}
+                    className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left transition-all active:scale-[0.98] ${checked
+                      ? 'border-[#2ee8b7]/70 bg-[#2ee8b7]/15'
+                      : 'border-blue-400/15 bg-[#04091e]/80 hover:border-blue-400/40'
+                      }`}
                   >
                     <div className="flex items-center gap-2">
                       <span
-                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
-                          checked
-                            ? 'border-[#2ee8b7] bg-[#2ee8b7] text-[#050c26]'
-                            : 'border-blue-300/35'
-                        }`}
+                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${checked
+                          ? 'border-[#2ee8b7] bg-[#2ee8b7] text-[#050c26]'
+                          : 'border-blue-300/35'
+                          }`}
                       >
                         {checked && <Check className="h-3 w-3 stroke-[3]" />}
                       </span>

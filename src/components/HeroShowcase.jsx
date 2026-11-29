@@ -33,11 +33,10 @@ export default function HeroShowcase() {
           <button
             type="button"
             onClick={() => setView('laptop')}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
-              view === 'laptop'
-                ? 'bg-[#2ee8b7] text-[#050c26] shadow'
-                : 'text-blue-100/80 hover:text-white'
-            }`}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${view === 'laptop'
+              ? 'bg-[#2ee8b7] text-[#050c26] shadow'
+              : 'text-blue-100/80 hover:text-white'
+              }`}
           >
             <Monitor className="h-3.5 w-3.5" />
             <span>Webs reales ({realSites.length})</span>
@@ -45,11 +44,10 @@ export default function HeroShowcase() {
           <button
             type="button"
             onClick={() => setView('phone')}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
-              view === 'phone'
-                ? 'bg-[#2ee8b7] text-[#050c26] shadow'
-                : 'text-blue-100/80 hover:text-white'
-            }`}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${view === 'phone'
+              ? 'bg-[#2ee8b7] text-[#050c26] shadow'
+              : 'text-blue-100/80 hover:text-white'
+              }`}
           >
             <Smartphone className="h-3.5 w-3.5" />
             <span>Probá tu negocio</span>
@@ -121,11 +119,10 @@ export default function HeroShowcase() {
                     key={site.id}
                     type="button"
                     onClick={() => setSiteIdx(idx)}
-                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${
-                      idx === siteIdx
-                        ? 'bg-[#facc15] text-[#050c26]'
-                        : 'border border-blue-400/25 bg-[#0b1a4d]/80 text-blue-100 hover:border-[#2ee8b7]/60'
-                    }`}
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all ${idx === siteIdx
+                      ? 'bg-[#facc15] text-[#050c26]'
+                      : 'border border-blue-400/25 bg-[#0b1a4d]/80 text-blue-100 hover:border-[#2ee8b7]/60'
+                      }`}
                   >
                     {site.name}
                   </button>
