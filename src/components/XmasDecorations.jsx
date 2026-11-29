@@ -1,9 +1,13 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Sparkles, X, Snowflake, Gift } from 'lucide-react';
 import SantaSleighSvg from './SantaSleighSvg';
-import { buildPineGarlandSVG } from '../utils/xmasSvg';
+import {
+  buildPineGarlandSVG,
+  buildSidePineBranchSVG,
+  buildSnowBankSVG,
+} from '../utils/xmasSvg';
 import { isChristmasSeason } from '../utils/season';
 import WhatsAppButton from './WhatsAppButton';
 
@@ -27,7 +31,13 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  const garlandMarkup = useMemo(() => buildPineGarlandSVG(Math.min(1600, Math.max(640, vw))), [vw]);
+  const garlandMarkup = useMemo(
+    () => buildPineGarlandSVG(Math.min(1600, Math.max(640, vw))),
+    [vw]
+  );
+  const leftBranch = useMemo(() => buildSidePineBranchSVG('left'), []);
+  const rightBranch = useMemo(() => buildSidePineBranchSVG('right'), []);
+  const snowBank = useMemo(() => buildSnowBankSVG(), []);
 
   const runSleighSequence = () => {
     setFlying(true);
@@ -40,7 +50,6 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
     }, 4300);
   };
 
-  // Auto-disparo SOLO en temporada navideña (1/11 al 10/01 o ?navidad=on)
   useEffect(() => {
     if (!inSeason) return;
     const alreadyPlayed = sessionStorage.getItem('ga_xmas_sleigh_played');
@@ -55,7 +64,6 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inSeason]);
 
-  // Disparo manual en cualquier época del año para demostrar campañas a clientes
   useEffect(() => {
     if (triggerSignal > 0) {
       runSleighSequence();
@@ -74,6 +82,7 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
       <AnimatePresence>
         {festiveMode && (
           <>
+            {/* Guirnalda superior tupida con cinta roja, destellos cálidos y pelotitas rayadas */}
             <motion.div
               initial={{ opacity: 0, y: -24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -83,6 +92,35 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
               dangerouslySetInnerHTML={{ __html: garlandMarkup }}
             />
 
+            {/* Bordes laterales de pino con cinta roja y destellos (PC, estilo diseño_navidad1) */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -30 }}
+              transition={{ duration: 0.6 }}
+              className="pointer-events-none fixed bottom-0 left-0 top-[76px] z-[46] hidden w-16 xl:block"
+              dangerouslySetInnerHTML={{ __html: leftBranch }}
+            />
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 30 }}
+              transition={{ duration: 0.6 }}
+              className="pointer-events-none fixed bottom-0 right-0 top-[76px] z-[46] hidden w-16 xl:block"
+              dangerouslySetInnerHTML={{ __html: rightBranch }}
+            />
+
+            {/* Banco de nieve suave en el borde inferior */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20 }}
+              transition={{ duration: 0.6 }}
+              className="pointer-events-none fixed bottom-0 left-0 right-0 z-[43]"
+              dangerouslySetInnerHTML={{ __html: snowBank }}
+            />
+
+            {/* Nevada suave */}
             <div
               aria-hidden="true"
               className="pointer-events-none fixed inset-0 z-[44] overflow-hidden"
@@ -99,7 +137,7 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
                     ease: 'linear',
                   }}
                   style={{ left: flake.left, fontSize: flake.size }}
-                  className="absolute select-none text-white/75"
+                  className="absolute select-none text-white/80"
                 >
                   ❄
                 </motion.span>
@@ -109,6 +147,7 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
         )}
       </AnimatePresence>
 
+      {/* Vuelo de Papá Noel con 6 renos */}
       <AnimatePresence>
         {flying && (
           <motion.div
@@ -124,29 +163,30 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
             transition={{ duration: 4.1, ease: 'easeInOut' }}
             className="pointer-events-none fixed left-0 top-0 z-[80] w-[320px] sm:w-[480px] md:w-[560px]"
           >
-            <SantaSleighSvg className="w-full h-auto drop-shadow-[0_12px_28px_rgba(251,191,36,0.45)]" />
+            <SantaSleighSvg className="w-full h-auto drop-shadow-[0_12px_28px_rgba(250,204,21,0.5)]" />
           </motion.div>
         )}
       </AnimatePresence>
 
+      {/* Aviso elegante que no tapa el botón flotante de WhatsApp */}
       <AnimatePresence>
         {bannerOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 36, scale: 0.96 }}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            className="fixed left-4 right-4 top-20 z-[65] mx-auto max-w-lg rounded-2xl border border-[#2ee8b7]/50 bg-gradient-to-br from-[#0d1f5c] via-[#0b1a4d] to-[#050c26] p-5 shadow-2xl shadow-black/75 backdrop-blur-xl sm:bottom-6 sm:left-6 sm:right-auto sm:top-auto"
+            exit={{ opacity: 0, y: 20, scale: 0.96 }}
+            className="fixed left-4 right-4 top-20 z-[65] mx-auto max-w-lg rounded-2xl border-2 border-[#facc15]/60 bg-gradient-to-br from-[#6b0d1c] via-[#470916] to-[#0b1a4d] p-5 shadow-2xl shadow-black/75 backdrop-blur-xl sm:bottom-6 sm:left-6 sm:right-auto sm:top-auto"
           >
             <div className="flex items-start justify-between gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-200">
-                <Gift className="h-3.5 w-3.5 text-amber-300" />
-                {inSeason ? 'Especial Fiestas · Beneficios activos' : 'Demo de Campaña Estacional'}
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#facc15]/50 bg-[#facc15]/15 px-3 py-1 text-xs font-bold text-[#fde047]">
+                <Gift className="h-3.5 w-3.5" />
+                {inSeason ? 'Especial Navidad · Regalos activos' : 'Demo de Campaña Navideña'}
               </span>
               <button
                 type="button"
                 onClick={() => setBannerOpen(false)}
                 aria-label="Cerrar aviso"
-                className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1 text-white/75 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -155,8 +195,8 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
             <h3 className="mt-3 text-lg font-extrabold text-white">
               ¡Llegaron los regalos navideños a nuestros planes!
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
-              Así podemos ambientar también <strong className="text-amber-300">tu propia web</strong> en
+            <p className="mt-1.5 text-xs leading-relaxed text-amber-50/90 sm:text-sm">
+              Así podemos ambientar también <strong className="text-[#fde047]">tu propia web</strong> en
               fechas especiales. Entrá a <strong>Planes</strong> y abrí cualquiera de los 3 regalos al
               pie del arbolito.
             </p>
@@ -165,14 +205,14 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
               <Link
                 to="/planes#navidad-planes"
                 onClick={() => setBannerOpen(false)}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 px-4 py-2 text-xs font-bold text-slate-950 shadow-md hover:from-amber-300 hover:to-orange-300 sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#facc15] px-4 py-2 text-xs font-extrabold text-[#050c26] shadow-md hover:bg-[#fde047] sm:text-sm"
               >
                 <Gift className="h-4 w-4" />
                 Abrir regalos en Planes
               </Link>
 
               <WhatsAppButton
-                message="¡Hola Gabriel! Vi la ambientación navideña con el trineo en tu web y me gustaría una página interactiva así."
+                message="¡Hola Gabriel! Vi la ambientación navideña en GA Studio y me gustaría una página interactiva así."
                 source="xmas_sleigh_banner"
                 variant="outline"
                 size="sm"
@@ -183,7 +223,7 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
               <button
                 type="button"
                 onClick={disableFestive}
-                className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white"
+                className="inline-flex items-center gap-1 text-xs text-white/75 hover:text-white"
               >
                 <Snowflake className="h-3.5 w-3.5" />
                 Desactivar
@@ -197,9 +237,9 @@ export default function XmasDecorations({ festiveMode, setFestiveMode, triggerSi
         <button
           type="button"
           onClick={disableFestive}
-          className="fixed bottom-5 left-5 z-50 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-[#1a1018]/90 px-3.5 py-2 text-xs font-semibold text-amber-200 shadow-lg backdrop-blur-md hover:bg-[#2a1724]"
+          className="fixed bottom-5 left-5 z-50 inline-flex items-center gap-2 rounded-full border border-[#facc15]/50 bg-[#5e0c1a]/92 px-3.5 py-2 text-xs font-semibold text-[#fde047] shadow-lg backdrop-blur-md hover:bg-[#7a1023]"
         >
-          <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+          <Sparkles className="h-3.5 w-3.5" />
           Modo Navidad · Desactivar
         </button>
       )}
