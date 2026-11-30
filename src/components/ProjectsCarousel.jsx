@@ -1,6 +1,6 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ExternalLink, Eye } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Eye, Lock } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import { trackProjectDemoClick } from '../utils/analytics';
 import WhatsAppButton from './WhatsAppButton';
@@ -75,7 +75,8 @@ export default function ProjectsCarousel({ projects, onSelect }) {
                 <span className="rounded-full border border-[#60a5fa]/30 bg-[#050c26]/85 px-3 py-1 text-xs font-semibold text-[#2ee8b7] backdrop-blur-md">
                   {current.categoryLabel}
                 </span>
-                <span className="rounded-full border border-emerald-400/40 bg-[#050c26]/85 px-3 py-1 text-xs font-semibold text-emerald-300 backdrop-blur-md">
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-[#050c26]/85 px-3 py-1 text-xs font-semibold text-emerald-300 backdrop-blur-md">
+                  {current.privateSystem && <Lock className="h-3 w-3" />}
                   {current.badge}
                 </span>
               </div>
@@ -108,6 +109,12 @@ export default function ProjectsCarousel({ projects, onSelect }) {
                   <p className="text-[#bfdbfe]">
                     <strong className="text-[#2ee8b7]">Resultado:</strong> {current.result}
                   </p>
+                  {current.privateSystem && (
+                    <p className="flex items-start gap-1.5 pt-1 text-amber-200">
+                      <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+                      <span>Acceso interno con usuario y contraseña (el enlace público llega solo al login).</span>
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -119,7 +126,7 @@ export default function ProjectsCarousel({ projects, onSelect }) {
                   onClick={() => trackProjectDemoClick(current.name, current.liveUrl)}
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#60a5fa]/30 bg-[#050c26]/80 px-4 py-2.5 text-sm font-semibold text-[#ffffff] transition-colors hover:border-[#2ee8b7]/60 hover:bg-[#122870]"
                 >
-                  <span>Abrir web</span>
+                  <span>{current.privateSystem ? 'Ver login' : 'Abrir web'}</span>
                   <ExternalLink className="h-4 w-4" />
                 </a>
                 <WhatsAppButton

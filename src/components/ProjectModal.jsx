@@ -1,6 +1,6 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Image as ImageIcon, MonitorPlay } from 'lucide-react';
+import { X, ExternalLink, Image as ImageIcon, MonitorPlay, Lock } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import { trackProjectDemoClick } from '../utils/analytics';
 import WhatsAppButton from './WhatsAppButton';
@@ -78,20 +78,22 @@ export default function ProjectModal({ project, onClose }) {
                     }`}
                   >
                     <ImageIcon className="h-3.5 w-3.5" />
-                    Captura
+                    {project.privateSystem ? 'Panel por dentro' : 'Captura'}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('live')}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                      viewMode === 'live'
-                        ? 'bg-[#2ee8b7] text-[#0b1a4d]'
-                        : 'text-[#93c5fd] hover:text-[#ffffff]'
-                    }`}
-                  >
-                    <MonitorPlay className="h-3.5 w-3.5" />
-                    Probar interactivo aquí
-                  </button>
+                  {!project.privateSystem && (
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('live')}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                        viewMode === 'live'
+                          ? 'bg-[#2ee8b7] text-[#0b1a4d]'
+                          : 'text-[#93c5fd] hover:text-[#ffffff]'
+                      }`}
+                    >
+                      <MonitorPlay className="h-3.5 w-3.5" />
+                      Probar interactivo aquí
+                    </button>
+                  )}
                 </div>
 
                 <a
@@ -101,10 +103,17 @@ export default function ProjectModal({ project, onClose }) {
                   onClick={() => trackProjectDemoClick(project.name, project.liveUrl)}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2ee8b7] hover:text-[#dbeafe]"
                 >
-                  <span>Abrir en pantalla completa</span>
+                  <span>{project.privateSystem ? 'Ver pantalla de login online' : 'Abrir en pantalla completa'}</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
+
+              {project.privateSystem && project.accessNote && (
+                <div className="mb-3 flex items-start gap-2.5 rounded-2xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-xs leading-relaxed text-amber-100">
+                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                  <p>{project.accessNote}</p>
+                </div>
+              )}
 
               <div className="overflow-hidden rounded-2xl border border-[#60a5fa]/18 bg-[#04091e]">
                 {viewMode === 'image' ? (
@@ -159,7 +168,7 @@ export default function ProjectModal({ project, onClose }) {
                   onClick={() => trackProjectDemoClick(project.name, project.liveUrl)}
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
                 >
-                  <span>Ver sitio completo</span>
+                  <span>{project.privateSystem ? 'Ver pantalla de login' : 'Ver sitio completo'}</span>
                   <ExternalLink className="h-4 w-4" />
                 </a>
                 <WhatsAppButton
@@ -168,7 +177,7 @@ export default function ProjectModal({ project, onClose }) {
                   detail={project.name}
                   variant="primary"
                 >
-                  Quiero algo parecido
+                  {project.privateSystem ? 'Pedir demo por WhatsApp' : 'Quiero algo parecido'}
                 </WhatsAppButton>
               </div>
             </div>

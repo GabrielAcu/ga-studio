@@ -2,6 +2,7 @@ export const projectCategories = [
   { id: 'todos', label: 'Todos' },
   { id: 'negocios', label: 'Negocios y Servicios' },
   { id: 'catalogos', label: 'Catálogos y Venta' },
+  { id: 'sistemas', label: 'Sistemas y Apps' },
   { id: 'educativo', label: 'Educativos' },
 ];
 
@@ -153,6 +154,31 @@ const allProjects = [
       'Canal directo de reservas optimizado para SEO turístico con identidad propia y carga ultrarrápida.',
     planMatch: 'Plan Impulso / A medida',
   },
+  {
+    id: 'cfl-402',
+    visible: true,
+    privateSystem: true,
+    name: 'Sistema de Gestión CFL 402',
+    category: 'sistemas',
+    categoryLabel: 'Sistemas y Apps',
+    badge: 'Sistema privado',
+    featuredHome: true,
+    image: '/images/projects/cfl-402.jpg',
+    liveUrl: 'https://cfl402.vercel.app',
+    gradient: 'from-indigo-500/25 via-violet-500/20 to-purple-600/25',
+    accentColor: 'text-indigo-300',
+    accessNote:
+      'Sistema de uso interno del Centro de Formación Laboral: requiere usuario y contraseña institucional, por lo que el enlace público llega solo hasta la pantalla de login. La captura muestra el panel real por dentro.',
+    summary:
+      'Sistema web de gestión real para el Centro de Formación Laboral N° 402: administración de alumnos, instructores, cursos, planillas con exportación a Excel y control de usuarios.',
+    problem:
+      'Gestionar legajos de alumnos, cursos, asistencias, actas de examen y planillas por separado era lento y propenso a errores.',
+    solution:
+      'Aplicación web privada a medida con inicio de sesión por roles, modo claro/oscuro y módulos de Alumnos, Instructores, Cursos, Planillas (Excel) y Usuarios.',
+    result:
+      'Toda la operación académica y administrativa del centro centralizada en una sola plataforma segura online.',
+    planMatch: 'Plan A medida',
+  },
 
   // --- OCULTOS TEMPORALMENTE (cambiar `visible: true` cuando estén 100% online y terminados) ---
   {
@@ -172,24 +198,6 @@ const allProjects = [
     solution: 'Catálogo rápido desde el celular con carrito que arma el pedido completo para enviar por WhatsApp.',
     result: 'Pedidos más ordenados y administración centralizada de productos y precios.',
     planMatch: 'Plan Venta / A medida',
-  },
-  {
-    id: 'cfl-402',
-    visible: false,
-    name: 'Sistema de Gestión CFL 402',
-    category: 'sistemas',
-    categoryLabel: 'Sistemas y Apps',
-    badge: 'Próximamente',
-    image: '/images/projects/cfl-402.png',
-    liveUrl: 'https://cfl402-production.up.railway.app/',
-    gradient: 'from-indigo-500/25 via-violet-500/20 to-purple-600/25',
-    accentColor: 'text-indigo-300',
-    summary:
-      'Plataforma integral para la administración de alumnos, cursos, instructores y certificados.',
-    problem: 'Gestionar inscripciones, roles e historial académico en planillas separadas era lento.',
-    solution: 'Sistema web a medida con base de datos, roles de usuario y reportes.',
-    result: 'Toda la gestión institucional centralizada en una única herramienta web.',
-    planMatch: 'Plan A medida',
   },
   {
     id: 'espiritu-rockero',
