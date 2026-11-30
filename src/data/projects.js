@@ -131,6 +131,28 @@ const allProjects = [
     result: 'Imagen moderna y confiable lista para compartir en Instagram y Google Maps.',
     planMatch: 'Plan Impulso',
   },
+  {
+    id: 'cool-raul-hostel',
+    visible: true,
+    name: "Cool Raúl Rock'n Hostel",
+    category: 'negocios',
+    categoryLabel: 'Turismo y Hotelería',
+    badge: 'Proyecto real',
+    featuredHome: true,
+    image: '/images/projects/cool-raul-hostel.jpg',
+    liveUrl: 'https://mi-proyecto-khaki.vercel.app',
+    gradient: 'from-violet-600/25 via-amber-500/20 to-indigo-700/25',
+    accentColor: 'text-amber-300',
+    summary:
+      'Sitio turístico multi-idioma (ES/EN/PT) para hostel cultural en Rosario, con galería, habitaciones, estudio de grabación, guías de la ciudad y reservas por WhatsApp.',
+    problem:
+      'Atraer viajeros nacionales e internacionales transmitiendo la identidad cultural y rockera del hostel sin depender solo de plataformas externas.',
+    solution:
+      'Web en Next.js con selector de 3 idiomas, reseñas reales, secciones para músicos y trabajo remoto, preguntas frecuentes y reserva directa por WhatsApp.',
+    result:
+      'Canal directo de reservas optimizado para SEO turístico con identidad propia y carga ultrarrápida.',
+    planMatch: 'Plan Impulso / A medida',
+  },
 
   // --- OCULTOS TEMPORALMENTE (cambiar `visible: true` cuando estén 100% online y terminados) ---
   {
