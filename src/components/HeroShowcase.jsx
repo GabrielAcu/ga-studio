@@ -6,7 +6,7 @@ import { trackProjectDemoClick } from '../utils/analytics';
 import HeroPhoneWidget from './HeroPhoneWidget';
 
 export default function HeroShowcase() {
-  const realSites = projects.slice(0, 3);
+  const realSites = projects;
   const [siteIdx, setSiteIdx] = useState(0);
   const [view, setView] = useState('laptop'); // 'laptop' | 'phone'
 

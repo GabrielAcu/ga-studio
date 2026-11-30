@@ -68,6 +68,69 @@ const allProjects = [
     result: 'Presencia profesional lista para compartir por WhatsApp y generar confianza inmediata.',
     planMatch: 'Plan Impulso',
   },
+  {
+    id: 'paneles1313',
+    visible: true,
+    name: 'Paneles1313',
+    category: 'catalogos',
+    categoryLabel: 'Catálogo y Venta',
+    badge: 'Cliente real',
+    featuredHome: true,
+    image: '/images/projects/paneles1313.jpg',
+    liveUrl: 'https://paneles1313.vercel.app',
+    gradient: 'from-stone-500/25 via-amber-500/15 to-emerald-600/20',
+    accentColor: 'text-amber-200',
+    summary:
+      'Tienda y muestrario interactivo de revestimientos símil mármol, paneles de listones y pisos autoadhesivos con calculadora de placas y carrito a WhatsApp.',
+    problem:
+      'Los clientes necesitaban ver modelos reales, calcular cuántas placas llevar y consultar stock sin idas y vueltas.',
+    solution:
+      'Catálogo con filtros por ambiente, buscador por código, calculadora de espacios, modo claro/oscuro y carrito directo a WhatsApp.',
+    result: 'Experiencia de compra clara que acelera consultas y pedidos reales desde el celular.',
+    planMatch: 'Plan Venta',
+  },
+  {
+    id: 'lo-de-clau',
+    visible: true,
+    name: 'Lo de Clau',
+    category: 'catalogos',
+    categoryLabel: 'Gastronomía y Pedidos',
+    badge: 'Proyecto real',
+    featuredHome: true,
+    image: '/images/projects/lo-de-clau.jpg',
+    liveUrl: 'https://lo-de-clau.vercel.app',
+    gradient: 'from-orange-500/25 via-rose-500/15 to-amber-600/25',
+    accentColor: 'text-orange-300',
+    summary:
+      'Web gastronómica y app de pedidos para pizzería artesanal y comidas caseras, con menú por categorías, carrito a WhatsApp y panel administrador.',
+    problem:
+      'Mostrar el plato del día y el menú completo de forma atractiva y recibir pedidos ordenados desde el celular.',
+    solution:
+      'Sitio instalable (PWA) con carrusel destacado, categorías filtrables, carrito de pedidos por WhatsApp y panel POS.',
+    result: 'Identidad gastronómica profesional y canal directo de pedidos sin comisiones de apps.',
+    planMatch: 'Plan Venta / A medida',
+  },
+  {
+    id: 'barberia-gaston',
+    visible: true,
+    name: 'Barbería Gastón',
+    category: 'negocios',
+    categoryLabel: 'Negocios y Servicios',
+    badge: 'Proyecto real',
+    featuredHome: true,
+    image: '/images/projects/barberia-gaston.jpg',
+    liveUrl: 'https://barberia-gaston.vercel.app',
+    gradient: 'from-rose-600/25 via-amber-500/15 to-zinc-700/25',
+    accentColor: 'text-rose-300',
+    summary:
+      'Sitio web para barbería con doble estética navegable (Estilo Tradicional y Versión Urban), carta de servicios con precios y reserva directa.',
+    problem:
+      'Diferenciarse visualmente en el rubro y dejar claros los servicios, precios, horarios y cómo reservar turno.',
+    solution:
+      'Diseño editorial oscuro con carrusel de cortes, lista de precios actualizada, selector de estilo Classic/Urban y botón de reserva.',
+    result: 'Imagen moderna y confiable lista para compartir en Instagram y Google Maps.',
+    planMatch: 'Plan Impulso',
+  },
 
   // --- OCULTOS TEMPORALMENTE (cambiar `visible: true` cuando estén 100% online y terminados) ---
   {
@@ -105,23 +168,6 @@ const allProjects = [
     solution: 'Sistema web a medida con base de datos, roles de usuario y reportes.',
     result: 'Toda la gestión institucional centralizada en una única herramienta web.',
     planMatch: 'Plan A medida',
-  },
-  {
-    id: 'lo-de-clau',
-    visible: false,
-    name: 'Lo de Clau',
-    category: 'negocios',
-    categoryLabel: 'Gastronomía',
-    badge: 'En desarrollo',
-    image: '/images/projects/lo-de-clau.png',
-    liveUrl: 'https://lo-de-clau.vercel.app/',
-    gradient: 'from-orange-500/25 via-rose-500/15 to-amber-600/25',
-    accentColor: 'text-orange-300',
-    summary: 'Sitio web y gestión de menú diario y catálogo por categorías para casa de comidas.',
-    problem: 'Comunicar el menú del día de forma clara y rápida desde el celular.',
-    solution: 'Menú digital ordenado por categorías con diseño responsive.',
-    result: 'Mejor presentación gastronómica y acceso inmediato a la oferta diaria.',
-    planMatch: 'Plan Impulso / Venta',
   },
   {
     id: 'espiritu-rockero',
